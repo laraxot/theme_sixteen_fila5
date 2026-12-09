@@ -79,7 +79,7 @@
     "src": "public/images/logo.svg"
   },
   "resources/css/app-test.css": {
-    "file": "assets/app-test-vZP7ZSKG.css",
+    "file": "assets/app-test-Cx-6s338.css",
     "name": "app-test",
     "names": [
       "app-test.css"
@@ -109,7 +109,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-CLZbaiCA.css",
+    "file": "assets/app-Dd5ax5Ou.css",
     "name": "app",
     "names": [
       "app.css"
@@ -213,7 +213,7 @@
     "src": "resources/fonts/titillium-web/titillium-web-v19-latin-ext-900.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-Ce5pl8Oy.js",
+    "file": "assets/app-BHsiiJUm.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
