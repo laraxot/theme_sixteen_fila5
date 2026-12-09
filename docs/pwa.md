@@ -30,9 +30,15 @@ Tolti perche' non usati e sbagliati (percorsi di icone inesistenti, cache di tut
 ## Perche' il service worker e' cosi' piccolo
 
 Un service worker che mette in cache le pagine mostra dati vecchi (stato di una segnalazione, area personale) e,
-dopo il logout, pagine di un altro utente sullo stesso telefono. Chrome non chiede piu' un service worker per installare
-un sito; lo teniamo solo per la pagina offline. Le segnalazioni scritte offline e inviate dopo sono un lavoro a parte
-(Background Sync non c'e' su Safari).
+dopo il logout, pagine di un altro utente sullo stesso telefono. Per installare dal menu Chrome non chiede piu' un
+service worker con `fetch` (da Chrome 108 su Android e 112 su desktop); per il proprio invito automatico si'
+([Chrome, criteri di installabilita'](https://developer.chrome.com/blog/update-install-criteria)): il nostro gestisce
+`fetch` solo per le navigazioni, quindi vale per entrambi. Le segnalazioni scritte offline e inviate dopo sono un lavoro a
+parte.
+
+Su iPhone e iPad non c'e' un invito del browser: si installa da **Condividi > Aggiungi alla schermata Home**, e le app
+installate cosi' non hanno le scorciatoie del manifest ([web.dev, installazione](https://web.dev/learn/pwa/installation);
+[Apple](https://support.apple.com/en-asia/guide/iphone/iph42ab2f3a7/16.0/ios)).
 
 ## Come si installa
 
