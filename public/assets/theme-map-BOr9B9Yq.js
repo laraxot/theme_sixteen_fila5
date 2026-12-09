@@ -239,7 +239,11 @@ import{r as e,t}from"./rolldown-runtime-XKyaHtl9.js";var n=globalThis,r=n.Shadow
         border-radius: .5rem;
         background: #fff;
         color: #17324d;
-        font: 400 .875rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        /* Il font della pagina (Titillium Web, criterio Comuni C.SE.1.3 / C.SI.1.1), non quello di sistema. */
+        font-family: inherit;
+        font-size: .875rem;
+        font-weight: 400;
+        line-height: 1.4;
         box-shadow: 0 4px 14px rgba(23, 50, 77, .2);
         display: flex;
         align-items: flex-start;
