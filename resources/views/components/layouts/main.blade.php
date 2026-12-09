@@ -35,6 +35,8 @@
             }));
         });
     </script>
+    {{-- Nell'app NativePHP la posizione arriva dal telefono, non dal browser (Mobile ADR 0003); sul sito non stampa nulla. --}}
+    @includeIf('mobile::partials.native-geolocation')
 @endpush
 @push('styles')
     {{-- Critical FOUC guard: Vite CSS ~1.4MB; senza questo #head-section resta trasparente 300–600ms --}}
