@@ -15,7 +15,7 @@ supersedes_note: "STORY-701 e' marcata completed ma le metriche 2026-10-13 mostr
 
 ## Why this story exists
 
-STORY-701 (`701-tests-segnalazione-wizard-parity.story.md`) e' marcata
+STORY-701 (`0701-tests-segnalazione-wizard-parity.story.md`) e' marcata
 `status: completed`, ma la misura body-tag parity del 2026-10-13 dimostra
 che quattro pagine sono ancora ben sotto il gate del 90%:
 

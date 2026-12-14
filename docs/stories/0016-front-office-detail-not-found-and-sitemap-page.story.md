@@ -8,7 +8,7 @@ updated: 2026-10-26
 tags: [bmad, story, sixteen, seo, soft-404, sitemap, breadcrumb]
 qmd: "soft 404 services view blog view events view detail template sitemap.xml mappa-sito breadcrumb novita eventi servizi categorie"
 related:
-  - front-office-completeness-audit.story.md
+  - 0015-front-office-completeness-audit.story.md
   - ../../../../Modules/Seo/docs/stories/dcp-273-sitemap-con-le-pagine-di-dettaglio-di-blog-ed-eventi.story.md
   - ../../../../Modules/Seo/docs/stories/dcp-274-sitemap-completeness-verification.story.md
 issues: []

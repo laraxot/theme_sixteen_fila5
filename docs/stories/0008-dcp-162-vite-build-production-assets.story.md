@@ -18,7 +18,7 @@ github:
   discussions: https://github.com/laraxot/module_gdpr_fila5/discussions/63
   issue_status: "aperta"
 related:
-  - ../../Xot/docs/stories/phpstan-cleanup-xot-app.story.md
+  - ../../Xot/docs/stories/0179-phpstan-cleanup-xot-app.story.md
 ---
 
 # 2026-10-14 DCP-162 Build Vite e asset pubblici per la produzione

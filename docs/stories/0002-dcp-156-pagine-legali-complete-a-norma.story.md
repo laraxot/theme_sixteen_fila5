@@ -21,7 +21,7 @@ related:
   - ../docs/stories/dcp-153-cookiebar-integrata-nel-modulo-gdpr.story.md
   - ../docs/stories/2026-10-14-dcp-154-cookie-consent-test-dcp-154.story.md
   - ../docs/stories/2026-10-14-dcp-155-cookie-category-enum-dcp-155.story.md
-  - ../docs/stories/12.1.gdpr-owns-legal-pages.story.md
+  - ../docs/stories/0004-gdpr-owns-legal-pages.story.md
 ---
 
 # 2026-10-14 DCP-156 Pagine legali complete (disclaimer, privacy, cookie-policy, note-legali, accessibilita)

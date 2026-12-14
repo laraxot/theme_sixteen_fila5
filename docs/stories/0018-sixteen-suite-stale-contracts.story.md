@@ -8,7 +8,7 @@ updated: 2026-10-26
 tags: [bmad, story, sixteen, tests, pest, layout, header, cookiebar, bootstrap-italia]
 qmd: "sixteen suite failing tests stale contract layouts design-comuni tests slug fromStoredUrl external social rating legend badge slot ComunePagesTest"
 related:
-  - ./front-office-completeness-audit.story.md
+  - ./0015-front-office-completeness-audit.story.md
   - ../bmad/decisions/canonical-front-office-shell.md
   - ../page-directory-structure.md
 issues: []

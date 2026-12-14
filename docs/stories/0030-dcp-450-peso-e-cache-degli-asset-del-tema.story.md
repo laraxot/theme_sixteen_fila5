@@ -9,9 +9,9 @@ updated: 2026-11-12
 tags: [bmad, story, sixteen, performance, css, js, leaflet, cache, vite, asset]
 qmd: "peso asset tema app css 3,34 MB 270 KB gzip js 1,47 MB leaflet filament auth login 7 css bloccanti max-age 3600 ETag compressione UX-03 UX-10"
 related:
-  - ./front-office-production-readiness-audit.story.md
-  - ./dcp-449-salto-di-layout-del-wizard-tickets-create.story.md
-  - ./dcp-452-residui-di-ux-accessibilita-e-messa-in-produzione-del-tema.story.md
+  - ./0028-front-office-production-readiness-audit.story.md
+  - ./0029-dcp-449-salto-di-layout-del-wizard-tickets-create.story.md
+  - ./0032-dcp-452-residui-di-ux-accessibilita-e-messa-in-produzione-del-tema.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-200-registro-unico-delle-decisioni-aperte.story.md
 issues: ["https://github.com/laraxot/theme_sixteen_fila5/issues/102"]
 discussions: ["https://github.com/laraxot/theme_sixteen_fila5/discussions/94"]

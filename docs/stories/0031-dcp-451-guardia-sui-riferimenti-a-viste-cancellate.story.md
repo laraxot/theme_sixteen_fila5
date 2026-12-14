@@ -9,9 +9,9 @@ updated: 2026-11-12
 tags: [bmad, story, sixteen, guardia, viste, blade, include, componenti, mirror, regressione]
 qmd: "guardia riferimenti viste cancellate 483080dcac 632 viste 26 nomi x-banner include extends view componenti anonimi UX-13 PartsIncludesResolveTest WizardIncludesResolveTest"
 related:
-  - ./front-office-production-readiness-audit.story.md
+  - ./0028-front-office-production-readiness-audit.story.md
   - ./dcp-447-tema-ricostruibile-e-guardie-contro-i-mirror.story.md
-  - ./dcp-453-ritiro-del-codice-morto-del-tema-decisione.story.md
+  - ./0033-dcp-453-ritiro-del-codice-morto-del-tema-decisione.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-200-registro-unico-delle-decisioni-aperte.story.md
 issues: ["https://github.com/laraxot/theme_sixteen_fila5/issues/103"]
 discussions: ["https://github.com/laraxot/theme_sixteen_fila5/discussions/94"]

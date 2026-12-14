@@ -10,12 +10,12 @@ tags: [docs, sixteen, mobile, accessibility, bmad]
 
 # Passata UX mobile — tema Sixteen
 
-> **Correzione del 2026-10-29: la premessa «tema da migliorare = Sixteen» era sbagliata.** Il tema servito dal tenant `local/techplanner` e' **Two** (vedi «Tema effettivo» sotto); la passata mobile giusta e' [quella di Two](../../../Two/docs/stories/mobile-ux-pass.story.md). Sixteen e' il clone Design Comuni del progetto Fixcity e deve restare 1:1 col riferimento (regola [013](../../../../../docs/wiki/rules/013-design-comuni-html-match.md)): qui si correggono solo difetti di parity verificati sul riferimento, non si fanno passate di UX generiche. Di conseguenza:
+> **Correzione del 2026-10-29: la premessa «tema da migliorare = Sixteen» era sbagliata.** Il tema servito dal tenant `local/techplanner` e' **Two** (vedi «Tema effettivo» sotto); la passata mobile giusta e' [quella di Two](../../../Two/docs/stories/0001-mobile-ux-pass.story.md). Sixteen e' il clone Design Comuni del progetto Fixcity e deve restare 1:1 col riferimento (regola [013](../../../../../docs/wiki/rules/013-design-comuni-html-match.md)): qui si correggono solo difetti di parity verificati sul riferimento, non si fanno passate di UX generiche. Di conseguenza:
 >
 > - **Difetto 5 (`loading="lazy" decoding="async"`): annullato.** E' markup che il riferimento non ha; tolto da `components/blocks/segnalazioni/layout.blade.php:288`.
 > - **Difetti 1-3** riguardano le viste `mobile/**`, un prototipo non instradato e non Design Comuni: non toccano la parity, ma restano da riesaminare (instradare o rimuovere).
 > - **Difetto 4 (`100dvh` nei CSS):** resta nel codice, ma va confermato contro il riferimento (stile calcolato e screenshot) prima di considerarlo accettato; nessuna build fatta.
-> - **Header e menu mobile:** gli attributi `data-sixteen-*` erano sbagliati, vedi [data-attribute-rule.md](../data-attribute-rule.md) e [data-attribute-parity.story.md](./data-attribute-parity.story.md). Lo stato `done` qui sopra e' diventato `review` per questo.
+> - **Header e menu mobile:** gli attributi `data-sixteen-*` erano sbagliati, vedi [data-attribute-rule.md](../data-attribute-rule.md) e [0026-data-attribute-parity.story.md](./0026-data-attribute-parity.story.md). Lo stato `done` qui sopra e' diventato `review` per questo.
 
 **Fase BMAD**: Dev (diff minimo, ponytail). **Richiesta utente**: «studia e migliora la ui/ux da mobile fa tutto con bmad + ecc + second brain + filament blueprint + ponytail».
 
@@ -23,7 +23,7 @@ tags: [docs, sixteen, mobile, accessibility, bmad]
 
 Sixteen ha gia' molto lavoro mobile (`bottom-nav` con `safe-area-inset-bottom` e `prefers-reduced-motion`, `14-auth-login.css` con bottoni 44 px, `layouts` con `theme-color`). Questa passata si limita ai difetti residui trovati leggendo layout, viste `mobile/**` e CSS.
 
-**Tema effettivo.** Il tenant `local/techplanner` ha in `laravel/config/local/techplanner/xra.php` righe 10-12 tre chiavi `'pub_theme'` (`Two`, `Sixteen`, `Two`): in un array PHP vince l'ultima, quindi il tema servito e' **Two** ([passata Two](../../../Two/docs/stories/mobile-ux-pass.story.md)). Le correzioni di Sixteen valgono quando il tenant usa Sixteen. Il file `xra.php` non e' stato toccato: e' configurazione del tenant e va ripulito dall'utente.
+**Tema effettivo.** Il tenant `local/techplanner` ha in `laravel/config/local/techplanner/xra.php` righe 10-12 tre chiavi `'pub_theme'` (`Two`, `Sixteen`, `Two`): in un array PHP vince l'ultima, quindi il tema servito e' **Two** ([passata Two](../../../Two/docs/stories/0001-mobile-ux-pass.story.md)). Le correzioni di Sixteen valgono quando il tenant usa Sixteen. Il file `xra.php` non e' stato toccato: e' configurazione del tenant e va ripulito dall'utente.
 
 **Non toccato di proposito.** `components/sections/header/v1.blade.php`, `resources/css/mobile-header-fix.css`, `resources/js/theme/header-mobile-nav.js` e `docs/wiki/index.md` hanno modifiche in corso di un'altra sessione (story `dcp-121`, [contratto di navigazione mobile](../wiki/concepts/mobile-navigation-contract.md)).
 

@@ -9,7 +9,7 @@ updated: 2026-11-12
 tags: [bmad, story, sixteen, codice-morto, test-rossi, pages_old, volt, decisione]
 qmd: "codice morto sixteen ComuneControllerTest 18 rossi pages_old pages_old1 header-comune FrontofficeSearchSuggestions ritiro suffisso old DEC-70"
 related:
-  - ./front-office-production-readiness-audit.story.md
+  - ./0028-front-office-production-readiness-audit.story.md
   - ./dcp-447-tema-ricostruibile-e-guardie-contro-i-mirror.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-200-registro-unico-delle-decisioni-aperte.story.md
 issues: ["https://github.com/laraxot/theme_sixteen_fila5/issues/105"]

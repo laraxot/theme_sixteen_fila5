@@ -18,8 +18,8 @@ github:
   discussions: https://github.com/laraxot/module_gdpr_fila5/discussions/62
   issue_status: "aperta"
 related:
-  - ../docs/stories/dcp-156-pagine-legali-complete-a-norma.story.md
-  - ../docs/stories/dcp-157-cookie-policy-footer-link.story.md
+  - ../docs/stories/0002-dcp-156-pagine-legali-complete-a-norma.story.md
+  - ../docs/stories/0003-dcp-157-cookie-policy-footer-link.story.md
 ---
 
 # 2026-10-14 DCP-161 Verifica disclaimer a norma

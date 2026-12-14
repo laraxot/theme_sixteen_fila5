@@ -9,7 +9,7 @@ updated: 2026-11-12
 tags: [bmad, story, sixteen, front-office, a11y, ux, produzione, favicon, ente]
 qmd: "residui ux accessibilita Demo header region favicon 0 byte ente.php forced-colors target 24px immagini width height srcset file old public_html"
 related:
-  - ./front-office-production-readiness-audit.story.md
+  - ./0028-front-office-production-readiness-audit.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-200-registro-unico-delle-decisioni-aperte.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-208-messa-online-compiti-del-fornitore-e-dell-ente.story.md
   - ./dcp-448-accessibilita-del-front-office-aria-faq-focus-e-menu.story.md
@@ -22,7 +22,7 @@ discussions: ["https://github.com/laraxot/theme_sixteen_fila5/discussions/94", "
 Status: **aperta** (2026-11-12). Fase BMAD: Analysis fatta (audit F del 2026-11-11, voci UX-05, 06, 08, 11, 14…25); Solution da decidere sulle due righe che
 toccano i dati dell'ente. Registro delle decisioni: DEC-71 e DEC-72 in DCP-200.
 
-I numeri e le cause sono quelli dell'audit di Sixteen (`front-office-production-readiness-audit.story.md`, «Audit F»). Qui sono **riverificati oggi** solo i fatti
+I numeri e le cause sono quelli dell'audit di Sixteen (`0028-front-office-production-readiness-audit.story.md`, «Audit F»). Qui sono **riverificati oggi** solo i fatti
 indicati come tali; il resto è come misurato l'11 novembre e va rimisurato prima di correggere (regola dell'audit: si riproduce la causa prima del fix).
 
 ## Cosa resta e perché conta

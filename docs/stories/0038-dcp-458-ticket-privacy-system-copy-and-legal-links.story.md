@@ -3,7 +3,7 @@ id: DCP-458-theme
 title: Sixteen: parity dello step privacy con copy di sistema e link legali
 type: decision
 status: linked-to-module-story
-related_story: ../../../Modules/Fixcity/docs/stories/dcp-458-ticket-privacy-system-copy-and-legal-links.story.md
+related_story: ../../../Modules/Fixcity/docs/stories/0038-dcp-458-ticket-privacy-system-copy-and-legal-links.story.md
 discussion: https://github.com/laraxot/theme_sixteen_fila5/discussions/96
 issue: https://github.com/laraxot/theme_sixteen_fila5/issues/98
 ---

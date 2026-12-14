@@ -9,7 +9,7 @@ updated: 2026-11-12
 tags: [bmad, seo, head, sixteen, laravel-head, docs-first]
 qmd: "head SEO sixteen tema component CMS laravel/head documentazione BMAD pianificazione"
 related:
-  - "../../../../Modules/Cms/docs/stories/seo-head-component.story.md"
+  - "../../../../Modules/Cms/docs/stories/0010-seo-head-component.story.md"
   - "../../../../Modules/Cms/docs/seo-head-architecture.md"
   - "../../../../Modules/Cms/docs/wiki/concepts/headernavblock-filament-builder.md"
 issues: []

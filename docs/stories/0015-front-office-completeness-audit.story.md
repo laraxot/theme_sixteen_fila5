@@ -8,9 +8,9 @@ updated: 2026-10-26
 tags: [bmad, story, sixteen, front-office, audit, comments, auth, blog, tickets]
 qmd: "front office audit completeness comments gravatar header badge search blog pagination receipt password reset placeholder contacts"
 related:
-  - ../../../../Modules/Comment/docs/stories/cmt-022.front-office-thread-editor-avatar.story.md
+  - ../../../../Modules/Comment/docs/stories/0020-cmt-022-front-office-thread-editor-avatar.story.md
   - ../../../../Modules/User/docs/stories/auth-flow-redirects-reset-token.story.md
-  - ../../../../Modules/Blog/docs/stories/blog-events-listing-body-and-search.story.md
+  - ../../../../Modules/Blog/docs/stories/0013-blog-events-listing-body-and-search.story.md
   - ../../../../Modules/Fixcity/docs/stories/citizen-receipt-photos-rating-and-real-phone.story.md
 issues: []
 discussions: ["https://github.com/laraxot/theme_sixteen_fila5/discussions/93"]

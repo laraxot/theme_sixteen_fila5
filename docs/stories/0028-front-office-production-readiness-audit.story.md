@@ -8,11 +8,11 @@ updated: 2026-11-11
 tags: [bmad, story, sixteen, front-office, audit, production, a11y, ux, docs]
 qmd: "front office production readiness audit logged anonymous area personale 500 view cache debugbar sitemap a11y axe"
 related:
-  - auth-components-regression-restore.story.md
-  - front-office-completeness-audit.story.md
+  - 0037-auth-components-regression-restore.story.md
+  - 0015-front-office-completeness-audit.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-154-gate-di-messa-in-produzione.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-280-completamento-del-progetto-storia-ombrello.story.md
-  - ../../../../Modules/Cms/docs/stories/head-sixteen-layout-migration.story.md
+  - ../../../../Modules/Cms/docs/stories/0024-head-sixteen-layout-migration.story.md
 issues: []
 discussions: ["https://github.com/laraxot/theme_sixteen_fila5/discussions/93", "https://github.com/laraxot/theme_sixteen_fila5/discussions/94", "https://github.com/laraxot/theme_sixteen_fila5/discussions/95"]
 ---
@@ -27,7 +27,7 @@ Richiesta dell'utente (2026-11-11): controllare **integralmente** il front offic
 loggato, per andare in produzione; migliorare ciò che è migliorabile, correggere ciò che è rotto, alzare la qualità del
 codice e la UI/UX, e riordinare le `docs` di moduli e temi. Metodo: BMAD + ECC + second brain + Filament Blueprint.
 
-Questa story prosegue il punto «ancora aperto» di `auth-components-regression-restore.story.md`: audit dell'area loggata,
+Questa story prosegue il punto «ancora aperto» di `0037-auth-components-regression-restore.story.md`: audit dell'area loggata,
 revisione UI/UX e docs. Il ripristino delle viste cancellate dal commit `6cb55f0d` è già fatto lì; qui si misura il risultato.
 La parte di configurazione e contenuti per la pubblicazione resta di **DCP-154** (`go-live-gate.py`): non si duplica qui, si
 esegue a fine lavoro.
@@ -172,7 +172,7 @@ Decisioni di questa sezione, alternative scartate e differenze rispetto all'area
 Sessione Claude `base-fixcity-fila5-85`, claim 2026-11-11 ~20:45, d'accordo con `-fe`: qui sono le misure dello sweep browser
 anonimo (128 URL × 1440 e 375 px, `it/en/de/es`), lo sprite delle icone, `deploy.sh` e i gate di messa in produzione. L'area
 loggata, B3 e B4 restano di `-fe`. Il filone `<head>` → `cms::head` è **solo documentazione**:
-[story del Cms](../../../../Modules/Cms/docs/stories/head-sixteen-layout-migration.story.md). Una prima story di questa sessione
+[story del Cms](../../../../Modules/Cms/docs/stories/0024-head-sixteen-layout-migration.story.md). Una prima story di questa sessione
 (`front-office-production-audit.story.md`) duplicava questa: i suoi difetti sono qui sotto.
 
 | ID | Difetto | Causa verificata | Correzione e prova | Stato |
@@ -183,7 +183,7 @@ loggata, B3 e B4 restano di `-fe`. Il filone `<head>` → `cms::head` è **solo 
 | F-04 | 8 database scratch residui di fixture precedenti (`scratch-auth-fixture.sh status`) | `status`: «nessuna fixture attiva, DB scratch residui: 8» | nessuna: sono DB, si ripuliscono solo con conferma dell'utente | aperto |
 | F-05 | carico macchina 30-40 (altri agenti, ollama, ~70 processi Chrome): le misure di tempo di questo giro non sono affidabili | `uptime` | nessun giudizio sulle prestazioni da questo giro; la misura va rifatta a macchina libera | info |
 | F-06 | Home, blocco «Novità»: a 1440 px **2 card per riga** con la terza sola sotto e metà larghezza vuota; a 800 px una sola per riga (UI) | il CSS compilato scopa Bootstrap con `body:has(.page-content[data-dc]) .row` (specificità 0,3,1) e batte le regole del blocco (`display:grid`, `padding:0`, `width:auto`), che non si applicano mai; il suo `gap: 1.5rem` invece sì e **si somma** al gutter `g-4`: 3×440 + 2×24 = 1368 px in una riga da 1320. Misurato con `getComputedStyle` (riga `display: flex`, colonna `padding: 0 12px`) | tolte da `blocks/home/news.blade.php` le due regole e il `gap`: il layout lo dicono le classi del markup (`row g-4`, `col-md-6 col-xl-4`). Spec `tests/browser/home-news-grid.spec.mjs`: **rossa** prima (1440: 2 invece di 3; 800: 1 invece di 2), **verde 3/3** dopo (3, 2 e 1 per riga a 1440, 800 e 375 px); verificato a occhio. Lezione scritta in `docs/architecture/css-scoping-rule.md` | chiuso |
-| F-07 | Dettagli blog ed eventi in `en/de/es` (12 pagine misurate): corpo in italiano, **nessun `robots`**, canonical su sé stessi: indicizzabili come duplicati dell'italiano (SEO) e senza `lang="it"` sul testo (WCAG 3.1.2) | l'`<head>` di Sixteen mette `noindex` solo ai percorsi privati; `cms::head` calcola «tradotto» solo per i `Page` del CMS (`Head.php:67-68`), un dettaglio da modello ha `writtenLocales = null` e risulta tradotto: **uguale con o senza la migrazione**, non è una regressione di parità (nota nella [story del Cms](../../../../Modules/Cms/docs/stories/head-sixteen-layout-migration.story.md)) | non corretto: è una decisione di prodotto (tradurre i contenuti, o far valutare «tradotto» anche ai dettagli da modello e dare `noindex`/`lang`) | **aperto, decide il PO** |
+| F-07 | Dettagli blog ed eventi in `en/de/es` (12 pagine misurate): corpo in italiano, **nessun `robots`**, canonical su sé stessi: indicizzabili come duplicati dell'italiano (SEO) e senza `lang="it"` sul testo (WCAG 3.1.2) | l'`<head>` di Sixteen mette `noindex` solo ai percorsi privati; `cms::head` calcola «tradotto» solo per i `Page` del CMS (`Head.php:67-68`), un dettaglio da modello ha `writtenLocales = null` e risulta tradotto: **uguale con o senza la migrazione**, non è una regressione di parità (nota nella [story del Cms](../../../../Modules/Cms/docs/stories/0024-head-sixteen-layout-migration.story.md)) | non corretto: è una decisione di prodotto (tradurre i contenuti, o far valutare «tradotto» anche ai dettagli da modello e dare `noindex`/`lang`) | **aperto, decide il PO** |
 | F-08 | Home `/en`: nelle 3 card notizia il titolo è inglese e l'**estratto italiano** (la stessa card mescola due lingue); in `de/es` tutto il contenuto del catalogo è italiano | `Modules/Blog/database/seeders/Demo/DemoArticleCatalog.php`: `title` e `body` hanno `it`/`en`, `summary` è **una stringa sola** (`@return … summary: string`), e non esistono `de`/`es` | proposta: `summary` come `{it,en}` (e `de`/`es` se servono). **Non corretto e seed non rieseguito**: sono dati demo e il DB di sviluppo non si tocca senza richiesta; i contenuti reali del sito li scrive la redazione | aperto, bassa (dati demo) |
 | F-09 | `bashscripts/tools/heavy-slot.sh` (limitatore `flock` dei comandi pesanti) sparito: l'ordine permanente degli agenti e `root-script-policy.md` lo indicano come obbligatorio, con carico 35 serve davvero | stessa sync `1af871d0c`; in quel repo il file era già stato cancellato e riaggiunto più volte (`c4451393a`, `3a5b6d7e3`, `f7a39cc23`): rimbalzo fra le due macchine | ripristinato da `f7a39cc23` (32 righe, solo dove mancava, `cmp` identico), `bash -n` OK, prova con un comando dentro lo slot exit 0 | ripristinato, **non committato**; potrebbe essere cancellato di nuovo dalla sync |
 
@@ -203,7 +203,7 @@ difetto. Il difetto vero era sotto, nel layout. Una cattura che sembra un bug va
 | Controllo | Esito |
 |---|---|
 | Stati HTTP | 120 × 200 e 8 × 404 voluti (pagina e ticket inesistenti, in 4 lingue, a tema, titolo tradotto); **0 × 5xx**, su entrambi i viewport |
-| `<title>`, description, canonical, `<h1>` | 0 mancanti o duplicati nella stessa pagina; `<html lang>` sempre coerente con la lingua dell'URL. **Misurato con l'`<head>` inline, prima delle 21:13 UTC**: dopo il passaggio di `main.blade.php` a `<x-cms::head>` canonical e hreflang mancano sulle pagine `noindex` (vedi sotto, «Go-live gate sul dev» e D-7 nella [story del Cms](../../../../Modules/Cms/docs/stories/head-sixteen-layout-migration.story.md)) |
+| `<title>`, description, canonical, `<h1>` | 0 mancanti o duplicati nella stessa pagina; `<html lang>` sempre coerente con la lingua dell'URL. **Misurato con l'`<head>` inline, prima delle 21:13 UTC**: dopo il passaggio di `main.blade.php` a `<x-cms::head>` canonical e hreflang mancano sulle pagine `noindex` (vedi sotto, «Go-live gate sul dev» e D-7 nella [story del Cms](../../../../Modules/Cms/docs/stories/0024-head-sixteen-layout-migration.story.md)) |
 | Immagini senza `alt`, chiavi di traduzione grezze, overflow orizzontale a 375 px | **0 / 0 / 0** |
 | Percorsi privati da anonimo (`tickets/create`, `area-personale/*`) | redirect al login **nella stessa lingua**, nessun dato esposto |
 | Errori di console e asset in 4xx | tutti spiegati: 33 (desktop) e 32 (mobile) pagine con lo sprite in 404, cioè F-01 **prima** della correzione, più gli 8 404 voluti; **altri: 0**. Dopo la correzione, 95 e 96 pagine consecutive con 0 asset in errore e 0 errori di console non-404 |
@@ -222,7 +222,7 @@ questo elenco, e `LG-03`/`LG-04` dipendono solo da D-7, non dal tema.
 | Repository | `REPO-02` FAIL: 94 `.md` con data o suffisso numerico nel nome (es. `validation-report-20260127-095021.md`); `REPO-01` PASS (0 marker di merge) | debito reale, DCP-201 |
 | Contenuti dell'ente | `LEG-04` FAIL: 12 testi legali su 20 con l'avviso di contenuto incompleto (es. `de/privacy`, `de/note-legali`, `en/accessibilita`); `LG-02` FAIL: contatto del DPO assente in 40 combinazioni su 48 | dati/testi dell'ente (DCP-130, 162, 164) |
 | Linee guida | `LG-06` data di ultimo aggiornamento 35/48, `LG-07` valutazione della pagina 40/48, `LG-08` licenza dei contenuti 41/48 FAIL | già tracciati (DCP-167, 169, 170) |
-| **`LG-03`/`LG-04`** | canonical e hreflang mancanti in **12 combinazioni su 48** | **nuovo**: regressione dell'`<head>` migrato, non del dev; D-7 (decide il PO, **aperta**: causa `ResolveRobotsPolicyAction` + `Head`, proposta e alternativa in coda a `Modules/Cms/docs/stories/head-sixteen-layout-migration.story.md`, requisito DCP-166 / Linee guida 4.3.9). `Modules/Cms/app` non si tocca finche' il PO non risponde |
+| **`LG-03`/`LG-04`** | canonical e hreflang mancanti in **12 combinazioni su 48** | **nuovo**: regressione dell'`<head>` migrato, non del dev; D-7 (decide il PO, **aperta**: causa `ResolveRobotsPolicyAction` + `Head`, proposta e alternativa in coda a `Modules/Cms/docs/stories/0024-head-sixteen-layout-migration.story.md`, requisito DCP-166 / Linee guida 4.3.9). `Modules/Cms/app` non si tocca finche' il PO non risponde |
 | Pest | `LEG-01` FAIL «NON eseguita (--skip-pest): una guardia saltata non è verde» | volutamente saltato qui; va eseguito con `pest-scratch-db.sh` (vedi nota su F-03) |
 
 Da chiudere, per responsabile: sviluppo 7, fornitore 7, titolare 2, ente (testi) 2, ente (dati) 1. Superati, tra gli altri: nessun marker di merge, nessun
@@ -242,12 +242,12 @@ Richiesta dell'utente: «documenta tutto dentro le cartelle docs dentro i moduli
 |---|---|---|
 | [DCP-447](dcp-447-tema-ricostruibile-e-guardie-contro-i-mirror.story.md) | L-05, L-08, L-15 (b): 13 PHP rotti, file importati cancellati, nome Volt doppio, con le 4 guardie | fatta; resta aperto il remoto a monte |
 | [DCP-448](dcp-448-accessibilita-del-front-office-aria-faq-focus-e-menu.story.md) | L-07, L-13, L-14, L-10: menu, FAQ, focus delle stelle, `aria-label` tedesco | fatta |
-| [DCP-449](dcp-449-salto-di-layout-del-wizard-tickets-create.story.md) | UX-02: CLS del wizard (barra cookie in flusso, contenuto nascosto fino all'idratazione) | aperta |
-| [DCP-450](dcp-450-peso-e-cache-degli-asset-del-tema.story.md) | UX-03, UX-10: peso di CSS e JS, cache | aperta |
-| [DCP-451](dcp-451-guardia-sui-riferimenti-a-viste-cancellate.story.md) | UX-13: 26 nomi di viste ancora citati dopo `483080dcac` | aperta |
-| [DCP-452](dcp-452-residui-di-ux-accessibilita-e-messa-in-produzione-del-tema.story.md) | UX-05, UX-06, UX-08, UX-11, UX-14…25; DEC-71 («Demo»), DEC-72 (favicon e dati dell'ente) | aperta |
-| [DCP-453](dcp-453-ritiro-del-codice-morto-del-tema-decisione.story.md) | L-06, L-15: 18 rossi di `ComuneControllerTest`, `pages_old*`, `header-comune`, `FrontofficeSearchSuggestions`; DEC-70 | da decidere |
-| [DCP-454 (Gdpr)](../../../../Modules/Gdpr/docs/stories/dcp-454-terze-parti-prima-del-consenso-gravatar-e-openstreetmap.story.md) | UX-04, UX-09: Gravatar e tile OpenStreetMap prima del consenso; DEC-69 | da decidere |
+| [DCP-449](0029-dcp-449-salto-di-layout-del-wizard-tickets-create.story.md) | UX-02: CLS del wizard (barra cookie in flusso, contenuto nascosto fino all'idratazione) | aperta |
+| [DCP-450](0030-dcp-450-peso-e-cache-degli-asset-del-tema.story.md) | UX-03, UX-10: peso di CSS e JS, cache | aperta |
+| [DCP-451](0031-dcp-451-guardia-sui-riferimenti-a-viste-cancellate.story.md) | UX-13: 26 nomi di viste ancora citati dopo `483080dcac` | aperta |
+| [DCP-452](0032-dcp-452-residui-di-ux-accessibilita-e-messa-in-produzione-del-tema.story.md) | UX-05, UX-06, UX-08, UX-11, UX-14…25; DEC-71 («Demo»), DEC-72 (favicon e dati dell'ente) | aperta |
+| [DCP-453](0033-dcp-453-ritiro-del-codice-morto-del-tema-decisione.story.md) | L-06, L-15: 18 rossi di `ComuneControllerTest`, `pages_old*`, `header-comune`, `FrontofficeSearchSuggestions`; DEC-70 | da decidere |
+| [DCP-454 (Gdpr)](../../../../Modules/Gdpr/docs/stories/0019-dcp-454-terze-parti-prima-del-consenso-gravatar-e-openstreetmap.story.md) | UX-04, UX-09: Gravatar e tile OpenStreetMap prima del consenso; DEC-69 | da decidere |
 | [Decisione: i test seguono i file vivi](../bmad/decisions/contract-tests-follow-live-files.md) | L-15 (a) | presa dalla sessione del triage, da rivedere |
 | [Brainstorming](../bmad/ux-performance-consent-brainstorming.md) | domande, opzioni e rischi dei cinque filoni aperti | bozza |
 | [Piano a onde](../plans/front-office-ux-performance-backlog-plan.md) | ordine proposto: decisioni, guardie, misure, modifiche | proposta |

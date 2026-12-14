@@ -19,7 +19,7 @@ github:
   issue_status: "aperta"
 related:
   - ../docs/stories/dcp-165-gdpr-docs-indice-canonico.story.md
-  - ../../Xot/docs/stories/phpstan-cleanup-xot-app.story.md
+  - ../../Xot/docs/stories/0179-phpstan-cleanup-xot-app.story.md
 ---
 
 # 2026-10-14 DCP-166 Filament Blueprint — principi di planning e security audit applicati

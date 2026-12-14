@@ -18,7 +18,7 @@ github:
   discussions: https://github.com/laraxot/module_gdpr_fila5/discussions/64
   issue_status: "aperta"
 related:
-  - ../../Xot/docs/stories/phpstan-cleanup-xot-app.story.md
+  - ../../Xot/docs/stories/0179-phpstan-cleanup-xot-app.story.md
   - ../../bashscripts/ai/wiki/rules/00-ON_DEMAND_PATTERN.md
 ---
 

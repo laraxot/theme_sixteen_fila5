@@ -30,7 +30,7 @@ This story documents the integration of a GDPR-compliant disclaimer page and coo
    - Verified that `data-bs-accept="cookiebar"` is preserved for cookie consent functionality.
 
 3. **BMAD Documentation**:
-   - Created `docs/stories/disclaimer-integration.story.md` with full details.
+   - Created `docs/stories/0012-disclaimer-integration.story.md` with full details.
    - Updated `docs/bmad/decision-log.md` to reflect new decisions.
 
 ## Acceptance Criteria

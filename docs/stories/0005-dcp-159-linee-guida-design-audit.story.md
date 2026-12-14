@@ -18,8 +18,8 @@ github:
   discussions: https://github.com/laraxot/module_gdpr_fila5/discussions/60
   issue_status: "aperta"
 related:
-  - ../docs/stories/dcp-156-pagine-legali-complete-a-norma.story.md
-  - ../../Xot/docs/stories/phpstan-cleanup-xot-app.story.md
+  - ../docs/stories/0002-dcp-156-pagine-legali-complete-a-norma.story.md
+  - ../../Xot/docs/stories/0179-phpstan-cleanup-xot-app.story.md
 ---
 
 # 2026-10-14 DCP-159 Linee guida di design (Designers Italia) — riferimento e audit aderenza

@@ -11,7 +11,7 @@ related:
   - ../bmad/header-template-naming.md
   - ../bmad/decisions/footer-v1-ssot-no-design-comuni.md
   - ../bmad/decisions/decision-header-auth-state.md
-  - ./front-office-completeness-audit.story.md
+  - ./0015-front-office-completeness-audit.story.md
 issues: []
 discussions: []
 ---

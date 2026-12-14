@@ -18,7 +18,7 @@ github:
   discussions: https://github.com/laraxot/module_gdpr_fila5/discussions/58
   issue_status: "aperta"
 related:
-  - ../docs/stories/dcp-156-pagine-legali-complete-a-norma.story.md
+  - ../docs/stories/0002-dcp-156-pagine-legali-complete-a-norma.story.md
   - ../docs/stories/dcp-153-cookiebar-integrata-nel-modulo-gdpr.story.md
 ---
 

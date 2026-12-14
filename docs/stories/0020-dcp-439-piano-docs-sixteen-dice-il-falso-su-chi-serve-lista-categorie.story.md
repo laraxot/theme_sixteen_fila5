@@ -10,7 +10,7 @@ qmd: "docs sixteen lista-categorie servita folio services.categories container0 
 related:
   - ../plans/docs-cleanup-story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-408-lista-categorie-senso-origine-e-difetti-misurati.story.md
-  - ./dcp-430-lista-categorie-classi-design-comuni-al-posto-di-tailwind.story.md
+  - ./0019-dcp-430-lista-categorie-classi-design-comuni-al-posto-di-tailwind.story.md
 ---
 
 # DCP-439: il piano docs di Sixteen dice il falso su chi serve lista-categorie
@@ -41,7 +41,7 @@ Il criterio 2 di [DCP-423](../../../../Modules/Fixcity/docs/stories/dcp-423-list
 ## Acceptance criteria
 
 1. Le righe 13 e 24-26 del piano dicono quale file serve la pagina, con il percorso letto dal codice il giorno della correzione.
-2. Il piano rimanda a [DCP-408](../../../../Modules/Fixcity/docs/stories/dcp-408-lista-categorie-senso-origine-e-difetti-misurati.story.md) e a [DCP-430](./dcp-430-lista-categorie-classi-design-comuni-al-posto-di-tailwind.story.md).
+2. Il piano rimanda a [DCP-408](../../../../Modules/Fixcity/docs/stories/dcp-408-lista-categorie-senso-origine-e-difetti-misurati.story.md) e a [DCP-430](./0019-dcp-430-lista-categorie-classi-design-comuni-al-posto-di-tailwind.story.md).
 3. Nessun file nuovo e nessuna pagina nel tema (regola sulle pagine del tema).
 4. Il nome di ogni `.md` toccato passa `python3 -I bashscripts/tools/docs/md-filenames.py name <percorso>`.
 

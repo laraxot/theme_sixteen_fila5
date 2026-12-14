@@ -12,7 +12,7 @@ discussions: []
 related:
   - ../data-attribute-rule.md
   - ../wiki/concepts/mobile-navigation-contract.md
-  - ./mobile-ux-pass.story.md
+  - ./0021-mobile-ux-pass.story.md
   - ../body-class-rule.md
   - ../../../../../docs/wiki/rules/013-design-comuni-html-match.md
 ---
@@ -41,7 +41,7 @@ related:
 | `components/blocks/segnalazioni/layout.blade.php:288` | tolti `loading="lazy" decoding="async"` aggiunti dalla passata mobile: sono markup che il riferimento non ha | questa sessione |
 | `docs/data-attribute-rule.md` (nuovo) | la regola, la scala di scelta, l'inventario del riferimento, la mappa Sbagliato -> Giusto | questa sessione |
 | `docs/wiki/concepts/mobile-navigation-contract.md` | stato verificato delle varianti e dei selettori; rimando alla rule | questa sessione |
-| `docs/stories/mobile-ux-pass.story.md` | premessa corretta (tema effettivo = Two), difetto 5 annullato | questa sessione |
+| `docs/stories/0007-mobile-ux-pass.story.md` | premessa corretta (tema effettivo = Two), difetto 5 annullato | questa sessione |
 | `docs/html-parity-workflow.md`, `docs/block-implementation-guide.md` | tolto «MAI usare `data-bs-*`»; nuova sezione «Attributi data-*» con rimando alla rule | questa sessione |
 | `tests/Unit/DataAttributeParityContractTest.php` (nuovo) | guardia: nessun `data-sixteen/two/fixcity/techplanner` ne' `dataset.sixteen*` in Blade, JS, CSS; ogni `data-mobile-nav*` emesso ha un consumatore in JS/CSS | questa sessione |
 

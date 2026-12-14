@@ -8,7 +8,7 @@ updated: 2026-10-30
 tags: [i18n, pub_theme, routes, container0, folio, contract-test, residuals]
 related:
   - ../../../../Modules/Lang/docs/stories/translation-key-shape-rekey.story.md
-  - ../../../Two/docs/stories/container0-routes-and-pub-theme-namespace.story.md
+  - ../../../Two/docs/stories/0009-container0-routes-and-pub-theme-namespace.story.md
   - ../../../../../bashscripts/ai/wiki/memories/translation-protocol-memory-aid.md
 ---
 
@@ -96,7 +96,7 @@ Come **chi mantiene il front-office Design Comuni**, voglio che le chiavi di tra
 
 ## Learnings from Previous Stories
 
-- Un sub-agente della campagna sui testi fissi aveva trasformato `href="/it/..."` in `route('tests.view'|'tests.index')` perche' tre regole del wiki prescrivevano un nome di pagina Folio per dominio; le regole sono state corrette, i nomi per pagina non vanno reintrodotti. (da `Themes/Two/docs/stories/container0-routes-and-pub-theme-namespace.story.md`)
+- Un sub-agente della campagna sui testi fissi aveva trasformato `href="/it/..."` in `route('tests.view'|'tests.index')` perche' tre regole del wiki prescrivevano un nome di pagina Folio per dominio; le regole sono state corrette, i nomi per pagina non vanno reintrodotti. (da `Themes/Two/docs/stories/0009-container0-routes-and-pub-theme-namespace.story.md`)
 - Prima di dichiarare sbagliato un nome, cercare `name('...')` nelle `pages` del tema che rende la vista.
 
 ## GitHub (tracciamento)

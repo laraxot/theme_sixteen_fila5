@@ -9,9 +9,9 @@ updated: 2026-11-12
 tags: [bmad, story, sixteen, wizard, cls, cookie, gdpr, performance, ux, tickets]
 qmd: "salto di layout wizard tickets create CLS 0,44 0,49 barra cookie data-layout flow place() x-cloak idratazione 155 px footer 584 a 0 WCAG 2.4.11"
 related:
-  - ./front-office-production-readiness-audit.story.md
-  - ./dcp-450-peso-e-cache-degli-asset-del-tema.story.md
-  - ../../../../Modules/Gdpr/docs/stories/dcp-445-guardia-del-cablaggio-del-banner-cookie.story.md
+  - ./0028-front-office-production-readiness-audit.story.md
+  - ./0030-dcp-450-peso-e-cache-degli-asset-del-tema.story.md
+  - ../../../../Modules/Gdpr/docs/stories/0018-dcp-445-guardia-del-cablaggio-del-banner-cookie.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-457-guardia-e-misure-del-primo-livello-informativa-passo-1.story.md
   - ../../../../Modules/Fixcity/docs/stories/dcp-200-registro-unico-delle-decisioni-aperte.story.md
 issues: ["https://github.com/laraxot/theme_sixteen_fila5/issues/101"]

@@ -18,8 +18,8 @@ github:
   discussions: https://github.com/laraxot/module_gdpr_fila5/discussions/61
   issue_status: "aperta"
 related:
-  - ../docs/stories/dcp-159-linee-guida-design-audit.story.md
-  - ../docs/stories/dcp-156-pagine-legali-complete-a-norma.story.md
+  - ../docs/stories/0005-dcp-159-linee-guida-design-audit.story.md
+  - ../docs/stories/0002-dcp-156-pagine-legali-complete-a-norma.story.md
 ---
 
 # 2026-10-14 DCP-160 Audit visivo aderenza Linee guida di design
