@@ -20,6 +20,7 @@ Decisione di Marco (2026-12-09): l'app di FixCity e' prima una PWA, poi un'app N
 
 | File | Cosa fa |
 |---|---|
+| `GET /api/app-manifest` (Fixcity `BuildWebAppManifestAction`, collegato da `metatag.manifest_url`) | Il manifest servito davvero: quello del tema col nome dell'ente (`FixCity · Comune di Bari`, sotto l'icona `FixCity Bari` se sta in 12 caratteri) e la sua lingua in avvio e scorciatoie (Malta: `/en/...`). Senza nome dell'ente resta quello del tema. Il campo generico `manifest_url` di `MetatagData` (Xot) e' letto da `<x-cms::head>` (Cms); vuoto, vale il file del tema. |
 | `resources/static/site.webmanifest` (copiato in `public/` dal build) | Nome, icone (192, 512, maskable), `display: standalone`, `start_url: /it?source=pwa`, scorciatoie Segnala, Mappa, Segui. Lo collega `<x-cms::head>` (`Head::applyIcons`). |
 | `public_html/sw.js` (repo base) | Service worker minimo, scope `/`. Precarica solo `/offline.html` e l'icona; senza rete una navigazione mostra la pagina offline. **Non mette in cache pagine, API o dati**: segnalazioni, area personale e pagine autenticate arrivano sempre dal server. All'attivazione cancella le cache del vecchio service worker cache-first. |
 | `public_html/offline.html` (repo base) | Pagina offline statica, it/en secondo la lingua del telefono, Titillium Web, colori del marchio, chiaro/scuro. |
@@ -86,7 +87,7 @@ Le istruzioni per i cittadini sono nel [manuale](../../../Modules/Fixcity/docs/m
 
 ## Aperto
 
-- Manifest per ente: oggi nome e icone sono di FixCity per tutti i Comuni; sul dominio del Comune l'app installata
-  dovrebbe chiamarsi col nome dell'ente e averne il logo (#124).
+- Icone per ente: il nome e la lingua sono dell'ente (`/api/app-manifest`), le icone ancora di FixCity; servono PNG
+  192 e 512 generati dal logo dell'ente (#124).
 - Il Comune aggiorna cookie policy e informativa (righe «Cookie» e «Informativa privacy» sopra): decisione del titolare.
 - Pulsante «Installa l'app» nella pagina (evento `beforeinstallprompt` su Android, istruzioni su iPhone).

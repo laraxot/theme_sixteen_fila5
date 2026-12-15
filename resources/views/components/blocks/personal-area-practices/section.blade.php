@@ -36,7 +36,9 @@
                     </div>
                     <div id="collapse-{{ $key }}" class="accordion-collapse collapse p-0" role="region" aria-labelledby="heading-{{ $key }}">
                         <div class="accordion-body">
-                            @if ($row['code'] !== null)
+                            @if (($row['number'] ?? null) !== null)
+                                <p class="mb-2 fw-normal">{{ __('fixcity::personal_area.ticket.number') }} <span class="label">{{ $row['number'] }}</span></p>
+                            @elseif ($row['code'] !== null)
                                 <p class="mb-2 fw-normal">{{ __('fixcity::personal_area.ticket.code') }} <span class="label">{{ $row['code'] }}</span></p>
                             @endif
                             <div class="cmp-icon-list">
