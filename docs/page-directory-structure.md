@@ -68,7 +68,7 @@ Non devono esistere directory semantiche hardcoded come:
 - `resources/views/pages/tickets`
 - `resources/views/pages/turismo`
 
-I JSON del tenant seguono la regola opposta: una cartella per contenitore (`pages/services/view.json`, `pages/area-personale/pratiche.json`). È il CMS a conoscere la tassonomia, non l'albero Folio. Vedi [json-content-slug-uniqueness.md](../../../Modules/Cms/docs/json-content-slug-uniqueness.md).
+I JSON del tenant seguono la regola opposta: una cartella per contenitore (`pages/services/view.json`, `pages/area-personale/pratiche.json`). È il CMS a conoscere la tassonomia, non l'albero Folio. Vedi [json-content-slug-uniqueness.md](../../../Modules/Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#json-content-slug-uniqueness-c88e23f91a).
 
 ## Perché
 
@@ -151,4 +151,4 @@ Il jolly `[container0]/[slug0]` oscura le pagine Folio dei moduli: `/it/profile/
 - [README.md](./README.md)
 - [layout-runtime-contract.md](./layout-runtime-contract.md)
 - [component-page-runtime.md](./component-page-runtime.md)
-- [../../Modules/Cms/docs/page-directory-structure.md](../../../Modules/Cms/docs/page-directory-structure.md)
+- [../../Modules/Cms/docs/page-directory-structure.md](../../../Modules/Cms/docs/wiki/reference/raccolta-funzionalita-parte-d.md#page-directory-structure-2a41c8327c)
