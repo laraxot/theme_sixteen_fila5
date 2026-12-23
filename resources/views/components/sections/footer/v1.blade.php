@@ -13,7 +13,7 @@
 ])
 {{--
     Footer Design Comuni (it-footer > it-footer-main > it-footer-small-prints), runtime owner unico (docs/bmad/header-template-naming.md).
-    Riferimento: design-comuni-pagine-statiche/sito/homepage.html. Story: docs/stories/header-footer-design-comuni-markup.story.md.
+    Riferimento: design-comuni-pagine-statiche/sito/homepage.html. Story: docs/stories/0017-header-footer-design-comuni-markup.story.md.
     Dati: sections/footer.json via <x-section slug="footer" tpl="v1"> (brand, columns, contact.title/links, legal_links,
     footer_bottom_links, social_title, copyright, eu_logo). Recapiti e social dell'ente: UNICA sorgente GetEnteDataAction (DCP-289).
     Regole: solo markup + FrontofficeUrl; una voce senza URL sparisce (mai href="#"); un recapito vuoto sparisce, senza recapiti
@@ -86,6 +86,10 @@
 
     // DCP-289: recapiti e social dell'ente, gia' validati; ogni campo vuoto non produce la sua riga
     $ente = app(\Modules\Tenant\Actions\Ente\GetEnteDataAction::class)->execute();
+    // Come l'header: sull'istanza di un ente nome e stemma (a colori) dell'ente al posto del marchio del CMS.
+    $brandLogoInvert = $ente->logo === '';
+    $brandLogo = $ente->logo !== '' ? $ente->logo : $brandLogo;
+    $brandName = $ente->name !== '' ? $ente->name : $brandName;
     // etichette da footer.json (contact.labels), gia' nella lingua della pagina: pub_theme::footer.* esiste solo in italiano
     $contactLabels = is_array($contact['labels'] ?? null) ? $contact['labels'] : [];
     $contactRows = [];
@@ -122,7 +126,7 @@
                         {{-- The visible brand heading already provides the accessible name. --}}
                         <a href="{{ $localize('/') }}">
                             {{-- stesso marchio dell'header (schema brand.logo) --}}
-                            @include('pub_theme::components.sections.partials.brand-mark', ['src' => $brandLogo, 'size' => 82, 'invert' => true])
+                            @include('pub_theme::components.sections.partials.brand-mark', ['src' => $brandLogo, 'size' => 82, 'invert' => $brandLogoInvert])
                             <div class="it-brand-text">
                                 <h2 class="no_toc">{{ $brandName }}</h2>
                                 @if (filled($brand['description'] ?? null))
@@ -137,7 +141,7 @@
                 @foreach ($columnsWithLinks as $column)
                     <div class="col-md-3 footer-items-wrapper">
                         @if ($column['title'] !== '')
-                            <h4 class="footer-heading-title">{{ $column['title'] }}</h4>
+                            <h3 class="footer-heading-title">{{ $column['title'] }}</h3>
                         @endif
                         <ul class="footer-list">
                             @foreach ($column['links'] as $link)
@@ -149,7 +153,7 @@
                 @if ($contactRows !== [] || $contactLinks !== [] || $legalLinks !== [])
                     <div class="col-md-9 mt-md-4 footer-items-wrapper">
                         @if ($contactRows !== [] && filled($contact['title'] ?? null))
-                            <h4 class="footer-heading-title">{{ $value($contact['title'] ?? null) }}</h4>
+                            <h3 class="footer-heading-title">{{ $value($contact['title'] ?? null) }}</h3>
                         @endif
                         <div class="row">
                             @if ($contactRows !== [])
@@ -179,7 +183,7 @@
                 @endif
                 @if ($socialLinks !== [])
                     <div class="col-md-3 mt-md-4 footer-items-wrapper">
-                        <h4 class="footer-heading-title">{{ $value($social_title, (string) __('pub_theme::footer.follow_us')) }}</h4>
+                        <h3 class="footer-heading-title">{{ $value($social_title, (string) __('pub_theme::footer.follow_us')) }}</h3>
                         <ul class="list-inline text-start social">
                             @foreach ($socialLinks as $item)
                                 <li class="list-inline-item">

@@ -81,13 +81,10 @@ Main_files/
 *.rej
 
 .c*
-.claude-flow
-.supermemory
 bmad
 Main_files
 test-results
 laravel
-.supermemory
 # Ancorate alla radice del tema: senza slash iniziale ignoravano anche resources/views/components e resources/views/layouts,
 # e le viste nuove sparivano da git (sync 6cb55f0d: pagine in 500, nessun file da committare).
 /components
@@ -97,8 +94,6 @@ laravel
 /docs/bmad/*
 !/docs/bmad/front-office-readiness-brainstorming.md
 !/docs/bmad/front-office-production-readiness-plan.md
-agentdb.rvf
-ruvector.db
 # AI/TOOL SCAFFOLD — must never exist in module/theme tree (see docs/wiki/rules/module-theme-root-cleanup.md, Rule 5)
 # Reports/audit artifacts belong under the monorepo build/, not inside the theme tree.
 _docs/
@@ -125,15 +120,6 @@ tests/AuditCoverage/
 
 # Laraxot — IDE folders forbidden at module/theme root (see module-theme-root-hygiene)
 # Artefatti di strumenti AI locali
-.claude-flow
-.supermemory
-test-results
-agentdb.rvf
-ruvector.db
-.cursor/
-.devcontainer/
-.vscode/
-.windsurf/
 
 # Laraxot — quality tool configs forbidden in module/theme root (use laravel/phpinsights.php, laravel/rector.php)
 phpinsights.php
@@ -142,6 +128,15 @@ storage/
 # graphify-out: generated AST/knowledge graph — never commit (no git-lfs; rebuild with graphify update)
 graphify-out/
 *.lock
+docs/screenshots/
+# Strumenti locali/IDE (wiki module-theme-root-hygiene)
+.agents/
+.codex/
+.opencode/
+.qwen/
+audit-coverage/
+.php-cs-fixer.php
+.php-cs-fixer.dist.php
 
 # screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/

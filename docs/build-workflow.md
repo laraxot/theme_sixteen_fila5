@@ -10,6 +10,11 @@ discussions: []
 status: active
 ---
 
+> **Aggiornato il 2026-11-12 — `npm run copy` non esiste più.** `public_html/themes/<Tema>` è un symlink a
+> `laravel/Themes/<Tema>/public` e `public_html/assets/<modulo>` a `laravel/Modules/<Modulo>/public`: dopo
+> `npm run build` il sito vede già la build. Le istruzioni di copia qui sotto sono storiche. Regola e motivi:
+> [public-html-symlink-assets.md](/laravel/Modules/Xot/docs/wiki/concepts/public-html-symlink-assets.md).
+
 # Sixteen Theme Build Workflow
 
 ## Overview
@@ -80,5 +85,5 @@ the same name overwrite each other and the last one compiled wins. Dead folders 
 ### Performance
 
 The built CSS is about 3.3 MB (270 KB gzip) and the JS about 1.5 MB: purge and per-route bundles are open (UX-03 in
-`stories/front-office-production-readiness-audit.story.md`). Use production builds only, enable caching headers on the web server, check bundle size
+`stories/0028-front-office-production-readiness-audit.story.md`). Use production builds only, enable caching headers on the web server, check bundle size
 after each change.

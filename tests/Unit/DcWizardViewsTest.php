@@ -4,20 +4,15 @@ declare(strict_types=1);
 
 use Dom\Element;
 use Dom\HTMLDocument;
-use Filament\Schemas\Components\Html;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\View as ViewComponent;
-use Filament\Schemas\Concerns\InteractsWithSchemas;
-use Filament\Schemas\Contracts\HasSchemas;
-use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\View;
-use Livewire\Component;
 use Livewire\Livewire;
 use Modules\Xot\Tests\XotBaseTestCase;
 use PHPUnit\Framework\Assert;
 use Symfony\Component\Finder\Finder;
+use Themes\Sixteen\Tests\Fixtures\DcWizardProbe;
 
 use function Safe\file_get_contents;
 use function Safe\preg_match;
@@ -50,69 +45,11 @@ const DCW_LANG = [
     'nav' => ['aria_label' => 'TXT-aria', 'back' => 'TXT-back', 'next' => 'TXT-next'],
 ];
 
-/** Il passo "dati" come lo cablera' TicketForm: View(data-step) con tre Section(dc-section-card), l'ultima nascondibile (Autore, ospite). */
-final class DcWizardProbe extends Component implements HasSchemas
-{
-    use InteractsWithSchemas;
-
-    /** @var array<string, mixed>|null */
-    public ?array $data = [];
-
-    public string $placeHeading = 'Luogo';
-
-    public string $placeDescription = 'Indica il luogo del disservizio';
-
-    public string $placeId = 'report-place';
-
-    /** `last` passato dal chiamante alla prima scheda (null = automatico). */
-    public ?bool $placeLast = null;
-
-    public string $infoHeading = 'Disservizio';
-
-    public bool $infoRequired = true;
-
-    public string $authorHeading = 'Autore della segnalazione';
-
-    public bool $authorVisible = true;
-
-    /** `last` passato dal chiamante all'ultima scheda (null = automatico). */
-    public ?bool $authorLast = null;
-
-    /** true = le Section stanno direttamente nel form, senza la vista data-step (prova la scheda da sola). */
-    public bool $standalone = false;
-
-    public function form(Schema $schema): Schema
-    {
-        $card = 'pub_theme::components.wizard.dc-section-card';
-
-        // Il form di Filament ha il gap acceso (`fi-sc-has-gap`, 24 px): le viste devono spegnerlo da sole, la sonda non lo spegne per loro.
-        $sections = [
-            Section::make($this->placeHeading)->description($this->placeDescription)->id($this->placeId)
-                ->view($card, ['cardClass' => 'p-big p-lg-4', 'last' => $this->placeLast])
-                ->schema([Html::make('<p data-child="place">Campo luogo</p>')]),
-            Section::make($this->infoHeading)->id('report-info')
-                ->view($card, ['cardClass' => 'p-big', 'required' => $this->infoRequired])
-                ->schema([Html::make('<p data-child="info">Campo disservizio</p>')]),
-            Section::make($this->authorHeading)->description('Informazione su di te')->id('report-author')
-                ->view($card, ['last' => $this->authorLast])
-                ->visible($this->authorVisible)
-                ->schema([Html::make('<p data-child="author">Campo autore</p>')]),
-        ];
-
-        return $schema->statePath('data')->gap()->components(
-            $this->standalone ? $sections : [ViewComponent::make('pub_theme::components.wizard.data-step')->schema($sections)],
-        );
-    }
-
-    public function render(): string
-    {
-        return '<div class="page-content" data-dc>{{ $this->form }}</div>';
-    }
-}
-
 /** Mette davanti le viste della cartella indicata (solo per la prova di efficacia); va chiamata prima del primo render. */
 function dcwUseOverrideViews(): void
 {
+    // La suite può essere eseguita in un tenant che usa un tema diverso.
+    View::prependNamespace('pub_theme', dirname(__DIR__, 2).'/resources/views');
     $override = getenv('DC_WIZARD_VIEWS_OVERRIDE');
     if (is_string($override) && $override !== '') {
         View::prependNamespace('pub_theme', $override);

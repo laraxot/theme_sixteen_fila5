@@ -4,15 +4,22 @@ declare(strict_types=1);
 
 namespace Themes\Sixteen\Actions;
 
+use Exception;
 use Firebase\JWT\JWK;
 use Firebase\JWT\JWT;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Flusso OIDC CIE: URL di autorizzazione, scambio del code, verifica firma/nonce/aud/iss/exp dell'id_token.
+ *
+ * @see docs/contracts/cie-auth-action.md
+ *
+ * @contract docs/contracts/cie-auth-action.md
+ */
 class CieAuthAction
 {
     use QueueableAction;
@@ -107,7 +114,8 @@ class CieAuthAction
         $userAttributes = array_merge($userData, $idTokenClaims);
 
         Log::info('CIE authentication successful', [
-            'user_attributes' => $userAttributes,
+            // solo i nomi: i valori (codice fiscale, email, ...) sono dati personali e non vanno nei log
+            'attribute_names' => array_keys($userAttributes),
             'auth_method' => Session::get('cie.auth_method', 'web'),
         ]);
 

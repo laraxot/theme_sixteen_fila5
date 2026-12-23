@@ -4,7 +4,7 @@
     Head centralizzato del modulo Cms (<x-cms::head>, laravel/head): SEO, canonical, hreflang,
     JSON-LD, icone e theme-color vengono da la'. Sixteen aggiunge solo cio' che e' suo:
     la registrazione Alpine `mobileMenu` e la guardia FOUC critica, via stack `head`/`styles`
-    (story Modules/Cms/docs/stories/head-sixteen-layout-migration.story.md).
+    (story Modules/Cms/docs/stories/0024-head-sixteen-layout-migration.story.md).
 --}}
 @push('head')
     {{--
@@ -35,6 +35,8 @@
             }));
         });
     </script>
+    {{-- Nell'app NativePHP la posizione arriva dal telefono, non dal browser (Mobile ADR 0003); sul sito non stampa nulla. --}}
+    @includeIf('mobile::partials.native-geolocation')
 @endpush
 @push('styles')
     {{-- Critical FOUC guard: Vite CSS ~1.4MB; senza questo #head-section resta trasparente 300–600ms --}}
@@ -52,7 +54,9 @@
 @endpush
 
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="light">
+{{-- data-geo-*: le mappe chiedono tile e geocoding al proxy del modulo Geo sul nostro dominio, mai a terzi dal browser
+     (privacy prima del consenso, issue #106; config geo.config.osm_proxy). Su <html>: il <body> resta plain. --}}
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="light" data-geo-tile-url="{{ url('api/geo/tiles/osm') }}/{z}/{x}/{y}.png" data-geo-nominatim-url="{{ url('api/geo/nominatim') }}" data-geo-theme="{{ config('xra.pub_theme', 'Sixteen') }}">
     {{-- Verde istituzionale dell'intestazione (#007a52): colora la barra del browser sul telefono. --}}
     <x-cms::head
         :title="$title"

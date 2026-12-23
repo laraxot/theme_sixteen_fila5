@@ -7,6 +7,7 @@
 --}}
 @php
     use Illuminate\Support\Facades\Gate;
+    use Modules\Fixcity\Actions\AllocateTicketNumberAction;
     use Modules\Fixcity\Actions\BuildAuthenticatedUserTicketsQueryAction;
     use Modules\Fixcity\Actions\BuildTicketPublicDetailsPayloadAction;
     use Modules\Fixcity\Actions\BuildTicketTimelineAction;
@@ -77,7 +78,7 @@
 
         @unless ($authenticatedLookup)
             <form method="get" action="{{ $trackUrl }}" class="dc-ticket-track__form" role="search">
-                <label class="dc-ticket-track__label" for="ticket-track-code">{{ __('fixcity::ticket.fields.code.label') }}</label>
+                <label class="dc-ticket-track__label" for="ticket-track-code">{{ __('fixcity::ticket.fields.number.label') }}</label>
                 <div class="dc-ticket-track__controls input-group">
                     <input
                         id="ticket-track-code"
@@ -89,13 +90,13 @@
                         autocomplete="off"
                         spellcheck="false"
                         inputmode="text"
-                        placeholder="TCK-XXXXXXXXXXXXXXXX"
+                        placeholder="{{ AllocateTicketNumberAction::example() }}"
                         aria-invalid="{{ $notFound ? 'true' : 'false' }}"
                         aria-describedby="ticket-track-help{{ $notFound ? ' ticket-track-error' : '' }}"
                     >
                     <button type="submit" class="btn btn-primary dc-ticket-track__submit">{{ __('fixcity::ticket.track.submit') }}</button>
                 </div>
-                <p id="ticket-track-help" class="dc-ticket-track__help">{{ __('fixcity::ticket.track.help') }}</p>
+                <p id="ticket-track-help" class="dc-ticket-track__help">{{ __('fixcity::ticket.track.help', ['example' => AllocateTicketNumberAction::example()]) }}</p>
             </form>
 
             @if ($codeString === '' && ! $notFound)
@@ -128,7 +129,9 @@
                                 <a class="dc-ticket-track__mine-link" href="{{ $trackUrl }}?ticket_id={{ $myTicket->getKey() }}">
                                     <span class="dc-ticket-track__mine-name">{{ $myTicket->name }}</span>
                                     <span class="dc-ticket-track__mine-meta">
-                                        @if (filled($myTicket->code))
+                                        @if (filled($myTicket->number))
+                                            <code>{{ $myTicket->number }}</code>
+                                        @elseif (filled($myTicket->code))
                                             <code>{{ $myTicket->code }}</code>
                                         @endif
                                         @if ($myTicket->created_at !== null)
@@ -172,7 +175,12 @@
                     @endif
                 </header>
                 <dl class="dc-ticket-track__meta">
-                    @if (($payload['code'] ?? '') !== '')
+                    @if (($payload['number'] ?? '') !== '')
+                        <div class="dc-ticket-track__meta-row">
+                            <dt>{{ __('fixcity::ticket.fields.number.label') }}</dt>
+                            <dd><code>{{ $payload['number'] }}</code></dd>
+                        </div>
+                    @elseif (($payload['code'] ?? '') !== '')
                         <div class="dc-ticket-track__meta-row">
                             <dt>{{ __('fixcity::ticket.fields.code.label') }}</dt>
                             <dd><code>{{ $payload['code'] }}</code></dd>
