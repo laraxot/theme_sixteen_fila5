@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Themes\Sixteen\Actions;
 
 use DOMDocument;
+use DOMElement;
 use DOMXPath;
 use Exception;
 use Illuminate\Http\Request;
@@ -12,12 +13,14 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use InvalidArgumentException;
 use Spatie\QueueableAction\QueueableAction;
+
 use function Safe\base64_decode;
 use function Safe\gzdeflate;
 
 class SpidAuthAction
 {
     use QueueableAction;
+
     /** @var array<string, array<string, string>> */
     protected array $providers = [];
 
@@ -29,7 +32,7 @@ class SpidAuthAction
 
     public function __construct()
     {
-        $this->entityId = config('spid.entity_id', config('app.url'));        $this->entityId = config()->string('spid.entity_id', config()->string('app.url'));
+        $this->entityId = config()->string('spid.entity_id', config()->string('app.url'));
         $this->assertionConsumerServiceUrl = route('spid.callback');
         $this->singleLogoutServiceUrl = route('spid.slo');
         $this->loadProviders();
@@ -37,6 +40,9 @@ class SpidAuthAction
 
     public function execute(): void {}
 
+    /**
+     * @return array<string, array<string, string>>
+     */
     public function getProviders(): array
     {
         return $this->providers;
@@ -85,20 +91,25 @@ class SpidAuthAction
         ]);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function processCallback(Request $request): array
     {
-        $samlResponse = $request->input('SAMLResponse');
-        $relayState = $request->input('RelayState');
+        $samlResponse = $request->string('SAMLResponse')->toString();
+        $relayState = $request->string('RelayState')->toString();
 
-        if (! $samlResponse) {        if ($samlResponse === '') {
+        if ($samlResponse === '') {
             throw new Exception('SAMLResponse mancante');
         }
 
-        if (! $relayState || $relayState !== Session::get('spid.request_id')) {
+        if ($relayState === '' || $relayState !== Session::get('spid.request_id')) {
             throw new Exception('RelayState non valido');
         }
 
-        $decodedResponse = base64_decode($samlResponse);        if ($decodedResponse === '') {
+        $decodedResponse = base64_decode($samlResponse);
+
+        if ($decodedResponse === '') {
             throw new Exception('SAMLResponse non decodificabile');
         }
 
@@ -143,7 +154,7 @@ class SpidAuthAction
         $metadata .= '                           Location="'.htmlspecialchars($this->singleLogoutServiceUrl).'"/>'.PHP_EOL;
 
         $metadata .= '    <md:AttributeConsumingService index="0">'.PHP_EOL;
-        $metadata .= '      <md:ServiceName xml:lang="it">'.config('app.name').'</md:ServiceName>'.PHP_EOL;        $metadata .= '      <md:ServiceName xml:lang="it">'.config()->string('app.name').'</md:ServiceName>'.PHP_EOL;
+        $metadata .= '      <md:ServiceName xml:lang="it">'.config()->string('app.name').'</md:ServiceName>'.PHP_EOL;
 
         $spidAttributes = [
             'spidCode', 'name', 'familyName', 'placeOfBirth', 'countyOfBirth',
@@ -168,13 +179,18 @@ class SpidAuthAction
         return Session::has('spid.authenticated') && Session::get('spid.authenticated') === true;
     }
 
+    /**
+     * @return array<array-key, mixed>|null
+     */
     public function getAuthenticatedUser(): ?array
     {
         if (! $this->isAuthenticated()) {
             return null;
         }
 
-        return Session::get('spid.user_data');
+        $userData = Session::get('spid.user_data');
+
+        return is_array($userData) ? $userData : null;
     }
 
     public function logout(): void
@@ -190,7 +206,7 @@ class SpidAuthAction
 
     protected function loadProviders(): void
     {
-        $this->providers = config('spid.providers', [        $default = [
+        $default = [
             'poste' => [
                 'name' => 'Poste Italiane',
                 'entityId' => 'https://posteid.poste.it',
@@ -215,7 +231,7 @@ class SpidAuthAction
                 'cert' => 'tim.crt',
                 'logo' => 'tim-logo.svg',
             ],
-        ]);        ];
+        ];
 
         $configured = config('spid.providers');
 
@@ -255,6 +271,9 @@ class SpidAuthAction
         return 'req_'.bin2hex(random_bytes(16));
     }
 
+    /**
+     * @param  array<string, string>  $provider
+     */
     protected function buildSamlAuthRequest(string $requestId, array $provider, int $level): string
     {
         $issueInstant = gmdate('Y-m-d\TH:i:s\Z');
@@ -279,6 +298,9 @@ class SpidAuthAction
         return $request;
     }
 
+    /**
+     * @param  array<string, string>  $provider
+     */
     protected function buildSamlLogoutRequest(string $requestId, string $nameId, string $sessionIndex, array $provider): string
     {
         $issueInstant = gmdate('Y-m-d\TH:i:s\Z');
@@ -306,15 +328,67 @@ class SpidAuthAction
         $xpath->registerNamespace('saml', 'urn:oasis:names:tc:SAML:2.0:assertion');
 
         $statusCode = $xpath->query('//samlp:StatusCode/@Value');
-        if ($statusCode->length === 0 || $statusCode->item(0)->nodeValue !== 'urn:oasis:names:tc:SAML:2.0:status:Success') {        if ($statusCode === false || $statusCode->length === 0) {
+        if ($statusCode === false || $statusCode->length === 0) {
             throw new Exception('SPID authentication failed');
         }
 
         if ($statusCode->item(0)?->nodeValue !== 'urn:oasis:names:tc:SAML:2.0:status:Success') {
             throw new Exception('SPID authentication failed');
         }
+
+        $xpath->registerNamespace('ds', 'http://www.w3.org/2000/09/xmldsig#');
+        $signature = $xpath->query('//ds:Signature');
+        if ($signature === false || $signature->length === 0) {
+            throw new Exception('SPID authentication failed');
+        }
+
+        $signedInfo = $xpath->query('//ds:Signature/ds:SignedInfo')->item(0);
+        $signatureValue = $xpath->query('//ds:Signature/ds:SignatureValue')->item(0)?->nodeValue;
+        $certificate = $xpath->query('//ds:Signature/ds:KeyInfo/ds:X509Data/ds:X509Certificate')->item(0)?->nodeValue;
+
+        if ($signedInfo === null || ! is_string($signatureValue) || ! is_string($certificate)) {
+            throw new Exception('SPID authentication failed');
+        }
+
+        $provider = Session::get('spid.provider');
+        $certFile = is_string($provider) ? config('spid.providers.'.$provider.'.cert_file') : null;
+        if (! is_string($certFile) || $certFile === '') {
+            throw new Exception('SPID authentication failed');
+        }
+
+        $trustedCertificate = @file_get_contents(storage_path('certificates/spid/'.$certFile));
+        $embeddedCertificate = base64_decode(preg_replace('/\s+/', '', $certificate) ?: '', true);
+        if (! is_string($trustedCertificate) || $trustedCertificate === '' || ! is_string($embeddedCertificate)) {
+            throw new Exception('SPID authentication failed');
+        }
+
+        $embeddedCertificate = "-----BEGIN CERTIFICATE-----\n".chunk_split($embeddedCertificate, 64, "\n")."-----END CERTIFICATE-----\n";
+        if (openssl_x509_fingerprint($trustedCertificate) === false
+            || openssl_x509_fingerprint($embeddedCertificate) === false
+            || ! hash_equals(openssl_x509_fingerprint($trustedCertificate), openssl_x509_fingerprint($embeddedCertificate))) {
+            throw new Exception('SPID authentication failed');
+        }
+
+        $algorithm = $xpath->query('//ds:Signature/ds:SignedInfo/ds:SignatureMethod/@Algorithm')->item(0)?->nodeValue;
+        $opensslAlgorithm = match ($algorithm) {
+            'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256' => OPENSSL_ALGO_SHA256,
+            'http://www.w3.org/2000/09/xmldsig#rsa-sha1' => OPENSSL_ALGO_SHA1,
+            default => null,
+        };
+        $publicKey = openssl_pkey_get_public($trustedCertificate);
+        if ($opensslAlgorithm === null || $publicKey === false || openssl_verify(
+            $signedInfo->C14N(true, false),
+            base64_decode(preg_replace('/\s+/', '', $signatureValue) ?: '', true) ?: '',
+            $publicKey,
+            $opensslAlgorithm
+        ) !== 1) {
+            throw new Exception('SPID authentication failed');
+        }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function extractUserAttributes(DOMDocument $responseDoc): array
     {
         $xpath = new DOMXPath($responseDoc);
@@ -323,9 +397,7 @@ class SpidAuthAction
         $attributes = [];
 
         $attributeNodes = $xpath->query('//saml:Attribute');
-        foreach ($attributeNodes as $attributeNode) {
-            $name = $attributeNode->getAttribute('Name');
-            $valueNodes = $xpath->query('saml:AttributeValue', $attributeNode);        if ($attributeNodes === false) {
+        if ($attributeNodes === false) {
             throw new Exception('SPID response contains no readable attributes');
         }
 
@@ -341,9 +413,7 @@ class SpidAuthAction
                 continue;
             }
 
-            if ($valueNodes->length > 0) {
-                $attributes[$name] = $valueNodes->item(0)->nodeValue;
-            }
+            $attributes[$name] = $valueNodes->item(0)?->nodeValue;
         }
 
         return [
@@ -367,6 +437,6 @@ class SpidAuthAction
 
     protected function getSigningCertificate(): string
     {
-        return config('spid.signing_cert', '');        return config()->string('spid.signing_cert', '');
+        return config()->string('spid.signing_cert', '');
     }
 }

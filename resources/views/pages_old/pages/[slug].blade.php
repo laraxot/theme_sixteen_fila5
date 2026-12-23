@@ -11,7 +11,7 @@ use Modules\Cms\Models\Page;
 use Modules\Cms\Http\Middleware\PageSlugMiddleware;
 
 /** @var array */
-//$middleware=app(\Modules\Tenant\Actions\Config\ResolveTenantConfigValueAction::class)->execute('middleware');
+//$middleware=app(\Modules\Tenant\Actions\Config\GetTenantConfigValueAction::class)->execute('middleware');
 //$base_middleware=Arr::get($middleware,'base',[]);
 
 $base_middleware=[];
@@ -37,7 +37,7 @@ new class extends Component
 ?>
 
 <x-layouts.app>
-    @volt('pages.view')
+    @volt('pages-old.view')
     <div>
         <x-page side="content" :slug="$slug" />
     </div>

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Themes\Sixteen\Http\Controllers;
 
+use Modules\User\Actions\Auth\GetPostLoginUrlAction;
+use Modules\User\Actions\Auth\UpsertUserFromDigitalIdentityAction;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -12,8 +14,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Datas\XotData;
 use Themes\Sixteen\Actions\SpidAuthAction;
+use Themes\Sixteen\Actions\Auth\SanitizeReturnUrlAction;
 use Themes\Sixteen\Events\SpidAuthenticated;
 use Themes\Sixteen\Events\SpidLoggedOut;
 
@@ -35,7 +37,8 @@ class SpidAuthController extends Controller
     {
         try {
             $level = (int) $request->query('level', 2);
-            $returnUrl = $request->query('return_url', route('dashboard'));
+            $fallbackUrl = app(GetPostLoginUrlAction::class)->execute();
+            $returnUrl = app(SanitizeReturnUrlAction::class)->execute($request, $request->query('return_url'), $fallbackUrl);
 
             // Valida il provider
             $providers = $this->spidService->getProviders();
@@ -99,8 +102,8 @@ class SpidAuthController extends Controller
             ]);
 
             // Redirect all'URL di ritorno
-            $returnUrl = Session::pull('spid.return_url', route('dashboard'));            $returnUrl = Session::pull('spid.return_url');
-            $returnUrl = is_string($returnUrl) && $returnUrl !== '' ? $returnUrl : route('dashboard');
+            $returnUrl = Session::pull('spid.return_url');
+            $returnUrl = app(SanitizeReturnUrlAction::class)->execute($request, $returnUrl, app(GetPostLoginUrlAction::class)->execute());
 
             return redirect()->to($returnUrl)
                 ->with('success', 'Autenticazione SPID completata con successo.');
@@ -126,15 +129,14 @@ class SpidAuthController extends Controller
     {
         try {
             $user = Auth::user();
-            $userData = Session::get('spid.user_data');
-            $provider = Session::get('spid.provider');            $sessionUserData = Session::get('spid.user_data');
+            $sessionUserData = Session::get('spid.user_data');
             $userData = is_array($sessionUserData) ? $sessionUserData : null;
             $sessionProvider = Session::get('spid.provider');
             $provider = is_string($sessionProvider) ? $sessionProvider : null;
 
-            if ($user && $userData && $provider) {
+            if ($user !== null && $userData !== null && $provider !== null) {
                 // Se abbiamo i dati per il Single Logout, usiamoli
-                if (isset($userData['name_id']) && isset($userData['session_index'])) {                $nameId = $userData['name_id'] ?? null;
+                $nameId = $userData['name_id'] ?? null;
                 $sessionIndex = $userData['session_index'] ?? null;
 
                 if (is_string($nameId) && is_string($sessionIndex)) {
@@ -145,8 +147,8 @@ class SpidAuthController extends Controller
 
                     $logoutUrl = $this->spidService->getLogoutUrl(
                         $provider,
-                        $userData['name_id'],
-                        $userData['session_index']
+                        $nameId,
+                        $sessionIndex
                     );
 
                     // Effettua logout locale
@@ -169,7 +171,7 @@ class SpidAuthController extends Controller
             Session::invalidate();
             Session::regenerateToken();
 
-            if ($user && $userData) {            if ($user !== null && $userData !== null) {
+            if ($user !== null && $userData !== null) {
                 event(new SpidLoggedOut($user, $userData));
             }
 
@@ -199,9 +201,7 @@ class SpidAuthController extends Controller
     public function singleLogout(Request $request): Response
     {
         try {
-            // Processa la richiesta SLO
-            $logoutRequest = $request->input('SAMLRequest');
-            $relayState = $request->input('RelayState');            // Processa la richiesta SLO (la SAMLRequest non viene ancora interpretata: oggi si registra e si chiude la sessione)
+            // Processa la richiesta SLO (la SAMLRequest non viene ancora interpretata: oggi si registra e si chiude la sessione)
             $relayState = $request->string('RelayState')->toString();
 
             Log::info('SPID SLO received', [
@@ -212,14 +212,14 @@ class SpidAuthController extends Controller
             // Effettua logout se l'utente è loggato
             if (Auth::check()) {
                 $user = Auth::user();
-                $userData = Session::get('spid.user_data', []);                $sessionUserData = Session::get('spid.user_data', []);
+                $sessionUserData = Session::get('spid.user_data', []);
                 $userData = is_array($sessionUserData) ? $sessionUserData : [];
 
                 Auth::logout();
                 $this->spidService->logout();
                 Session::invalidate();
 
-                event(new SpidLoggedOut($user, $userData));                if ($user !== null) {
+                if ($user !== null) {
                     event(new SpidLoggedOut($user, $userData));
                 }
             }
@@ -265,101 +265,22 @@ class SpidAuthController extends Controller
     }
 
     /**
-     * Trova o crea un utente basato sui dati SPID
-     */
-    protected function findOrCreateUser(array $attributes): User
-    {
-        $fiscalCode = $attributes['fiscal_code'];
-
-        if (empty($fiscalCode)) {
-            throw new \Exception('Codice fiscale mancante nei dati SPID');
-        }
-
-        // Cerca utente per codice fiscale
-        $user = User::where('fiscal_code', $fiscalCode)->first();
-
-        if ($user) {
-            // Aggiorna i dati se necessario
-            $this->updateUserFromSpid($user, $attributes);
-
-            return $user;
-        }
-        if ($user !== null) {
-            Log::error('SPID: existing user record does not implement UserContract', [
-                'user_class' => $user::class,
-                'fiscal_code' => $fiscalCode,
-            ]);
-        }
-
-        // Crea nuovo utente
-        return $this->createUserFromSpid($attributes);
-    }
-
-    /**
-     * Crea un nuovo utente dai dati SPID
-     */
-    protected function createUserFromSpid(array $attributes): User
-    {
-        $userData = [
-            'name' => $attributes['name'],
-            'surname' => $attributes['surname'],
-            'email' => $attributes['email'],
-            'fiscal_code' => $attributes['fiscal_code'],
-            'birth_date' => $attributes['birth_date'],
-            'birth_place' => $attributes['birth_place'],
-            'gender' => $attributes['gender'],
-            'mobile_phone' => $attributes['mobile'],
-            'address' => $attributes['address'],
-            'spid_provider' => $attributes['provider'],
-            'auth_method' => 'spid',
-            'email_verified_at' => $attributes['email'] ? now() : null,
-        ];
-
-        // Genera email temporanea se mancante
-        if (empty($userData['email'])) {
-            $userData['email'] = 'spid.'.$attributes['fiscal_code'].'@noemail.local';
-        }
-
-        return User::create($userData);
-    }
-
-    /**
-     * Aggiorna un utente esistente con i dati SPID     *
+     * Trova o crea l'utente dai dati SPID (logica condivisa con l'altro metodo in UpsertUserFromDigitalIdentityAction).
+     *
      * @param  array<string, mixed>  $attributes
      */
-    protected function updateUserFromSpid(User $user, array $attributes): void
+    protected function findOrCreateUser(array $attributes): UserContract
     {
-        $updateData = [];
+        $provider = $attributes['provider'] ?? null;
+        $email = $attributes['email'] ?? null;
 
-        // Aggiorna campi se diversi
-        if ($user->name !== $attributes['name']) {
-            $updateData['name'] = $attributes['name'];
-        }
-
-        if ($user->surname !== $attributes['surname']) {
-            $updateData['surname'] = $attributes['surname'];
-        }
-
-        if ($attributes['email'] && $user->email !== $attributes['email']) {
-            $updateData['email'] = $attributes['email'];
-            $updateData['email_verified_at'] = now();
-        }
-
-        if ($attributes['mobile'] && $user->mobile_phone !== $attributes['mobile']) {
-            $updateData['mobile_phone'] = $attributes['mobile'];
-        }
-
-        // Aggiorna provider se diverso
-        if ($user->spid_provider !== $attributes['provider']) {
-            $updateData['spid_provider'] = $attributes['provider'];
-        }
-
-        // Aggiorna ultimo accesso
-        $updateData['last_login_at'] = now();
-
-        if (! empty($updateData)) {
-            $user->update($updateData);
-        }        $user->update($updateData);
+        // SPID: l'email e' un attributo verificato dall'identity provider.
+        return app(UpsertUserFromDigitalIdentityAction::class)->execute(
+            'spid',
+            $attributes,
+            emailVerified: is_string($email) && $email !== '',
+            identityProvider: is_string($provider) && $provider !== '' ? $provider : null,
+        );
     }
 
     /**
@@ -376,7 +297,7 @@ class SpidAuthController extends Controller
                '                      ID="'.$responseId.'"'.PHP_EOL.
                '                      Version="2.0"'.PHP_EOL.
                '                      IssueInstant="'.$issueInstant.'">'.PHP_EOL.
-               '  <saml:Issuer>'.config('spid.entity_id').'</saml:Issuer>'.PHP_EOL.               '  <saml:Issuer>'.config()->string('spid.entity_id').'</saml:Issuer>'.PHP_EOL.
+               '  <saml:Issuer>'.config()->string('spid.entity_id').'</saml:Issuer>'.PHP_EOL.
                '  <samlp:Status>'.PHP_EOL.
                '    <samlp:StatusCode Value="urn:oasis:names:tc:SAML:2.0:status:Success"/>'.PHP_EOL.
                '  </samlp:Status>'.PHP_EOL.
@@ -397,7 +318,7 @@ class SpidAuthController extends Controller
                '                      ID="'.$responseId.'"'.PHP_EOL.
                '                      Version="2.0"'.PHP_EOL.
                '                      IssueInstant="'.$issueInstant.'">'.PHP_EOL.
-               '  <saml:Issuer>'.config('spid.entity_id').'</saml:Issuer>'.PHP_EOL.               '  <saml:Issuer>'.config()->string('spid.entity_id').'</saml:Issuer>'.PHP_EOL.
+               '  <saml:Issuer>'.config()->string('spid.entity_id').'</saml:Issuer>'.PHP_EOL.
                '  <samlp:Status>'.PHP_EOL.
                '    <samlp:StatusCode Value="urn:oasis:names:tc:SAML:2.0:status:Responder"/>'.PHP_EOL.
                '  </samlp:Status>'.PHP_EOL.

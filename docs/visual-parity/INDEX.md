@@ -32,7 +32,7 @@ docs/visual-parity/
 │   └── visual-inspection.md
 ├── screenshots/
 │   ├── pages/<page>/         # Per-page evidence: local-*, ref-*, comparison.md
-│   └── legacy-2026-04/       # Historical evidence (2026-04, read-only)
+│   └── legacy/               # Historical evidence (2026-04, read-only)
 └── scripts/                  # Python analyzers (nested-path bug fixed 2026-10-13)
     ├── capture_screenshots.py
     ├── html_structure_analyzer.py
