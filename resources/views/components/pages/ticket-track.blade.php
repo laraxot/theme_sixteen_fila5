@@ -32,10 +32,13 @@
         Gate::authorize('view', $candidate);
         $ticket = $candidate;
     } elseif ($codeString !== '') {
-        $ticket = app(GetPublicTicketByCodeAction::class)->execute($codeString);
+        $ticket = app(GetPublicTicketByCodeAction::class)->findByCodeOrNumber($codeString);
     }
-    // Accesso gia' concesso sopra (codice di tracciamento o Gate::authorize): foto in ogni stato, con URL firmati (SEC-04).
-    $payload = $ticket instanceof Ticket ? app(BuildTicketPublicDetailsPayloadAction::class)->execute($ticket, accessGranted: true) : null;
+    // Il numero pubblico trova la segnalazione ma non da' i diritti del codice (ADR 0008): foto in ogni stato e URL
+    // firmati solo a chi ha il codice, alla proprietaria o a chi e' passato da Gate::authorize (SEC-04).
+    $accessGranted = $ticket instanceof Ticket
+        && ($authenticatedLookup || app(GetPublicTicketByCodeAction::class)->hasCapability($ticket, $codeString));
+    $payload = $ticket instanceof Ticket ? app(BuildTicketPublicDetailsPayloadAction::class)->execute($ticket, accessGranted: $accessGranted) : null;
     $timeline = $ticket instanceof Ticket ? app(BuildTicketTimelineAction::class)->execute($ticket) : [];
     $notFound = $codeString !== '' && ! $ticket instanceof Ticket;
     $statusEnum = is_array($payload) ? TicketStatusEnum::tryFrom((string) ($payload['status'] ?? '')) : null;
