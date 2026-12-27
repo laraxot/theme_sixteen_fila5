@@ -482,6 +482,25 @@ Audit parallelo dei temi (nomi `.md` senza date, indice unico della docs, file m
 - Ridurre gli indici rimasti (`index.md`, `00-homepage-replication-index.md`, `replikate-master-index.md`, ...).
 
 
+
+### Audit UI/UX con impeccable, ui-ux-pro-max e taste (27/12, laraxot/base_fixcity_fila5#783)
+
+`impeccable detect` su 8 pagine (home, elenco, dettaglio, segui, segui con numero, login, FAQ, registrazione) a 390,
+768 e 1440 px, sul tenant fixcity (che usa ancora Sixteen). Prima e dopo:
+
+| Rilievo | Prima | Dopo | Esito |
+|---|---|---|---|
+| `straggler` (parola sola sull'ultima riga) | 26 | 0 | `app/25-text-wrap.css`: `text-wrap: pretty` sui testi |
+| `unbalanced-heading` | 2 | 0 | `text-wrap: balance` sui titoli |
+| `line-length` (dettaglio, ~113 caratteri) | 2 | 0 | `.td-prose` 46rem -> 60ch |
+| `hover-layout-shift` | 50 | 50 | Falso positivo: link «salta al contenuto» nascosti fino al focus |
+| `buried-raster` | 9 | 16 | Falso positivo: tile Leaflet durante la dissolvenza |
+| `hero-eyebrow-chip`, `kicker-above-heading` | 3 | 3 | Decisione: la categoria sopra il titolo del hero e' un modello Designers Italia; vince il brief, non il gusto della skill |
+
+Test del tema: 1150 passati; 5 falliscono da settimane per componenti `blocks/flow/*` che nessuna pagina mostra
+(chiavi `fixcity::segnalazione.*` inesistenti, bottone espanso in `area-personale/dashboard`). Da decidere se
+cancellarli (Sixteen e' riferimento legacy). `SeoHeadTest` allineato al fallback og reale (#169).
+
 ---
 
 ## Fonte: `docs/stories/0701-tests-segnalazione-wizard-parity.story.md`

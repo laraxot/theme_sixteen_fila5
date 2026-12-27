@@ -14,7 +14,7 @@ body:has(.page-content[data-dc]) .td-status {
 }
 
 body:has(.page-content[data-dc]) .td-prose {
-  max-width: 46rem;
+  max-width: 60ch; /* era 46rem: ~113 caratteri per riga (impeccable line-length, #783). 60ch ~ 80 caratteri: ch e' la larghezza dello zero, il testo medio e' piu' stretto */
 }
 
 body:has(.page-content[data-dc]) .td-map {

@@ -67,15 +67,22 @@ it('declares the theme color and the regional og:locale', function (string $loca
     ['es', 'es_ES'],
 ]);
 
-it('does not invent an og:image and links only an icon that really exists', function (): void {
+it('links only an og:image and an icon that really exist', function (): void {
     $document = headOf('/it/tickets');
     $icon = (string) $document->querySelector('link[rel~="icon"]')?->getAttribute('href');
     $iconPath = parse_url($icon, PHP_URL_PATH);
     $iconFile = public_path(ltrim(is_string($iconPath) ? $iconPath : '', '/'));
 
+    // og:image puo' esserci (fallback reale public_html/images/og-fixcity.jpg, #169) ma deve puntare a un file vero.
+    $ogImage = (string) $document->querySelector('meta[property="og:image"]')?->getAttribute('content');
+    if ($ogImage !== '') {
+        $ogPath = parse_url($ogImage, PHP_URL_PATH);
+        $ogFile = public_path(ltrim(is_string($ogPath) ? $ogPath : '', '/'));
+        expect(is_file($ogFile) && filesize($ogFile) > 0)->toBeTrue();
+    }
+
     // il favicon.ico di 0 byte dello scheletro Laravel non conta come icona (Head::isServableFile)
-    expect($document->querySelector('meta[property="og:image"]'))->toBeNull()
-        ->and($icon)->not->toBe('')
+    expect($icon)->not->toBe('')
         ->and(is_file($iconFile) && filesize($iconFile) > 0)->toBeTrue();
 });
 

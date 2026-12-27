@@ -1,0 +1,16 @@
+/*
+ * Andare a capo bene, senza cambiare impaginazione (audit impeccable, laraxot/base_fixcity_fila5#783).
+ * - Titoli: righe bilanciate invece di una parola sola sull'ultima riga («unbalanced-heading»).
+ * - Testi: niente parola orfana in fondo al paragrafo («straggler»: hero della home, aiuto di «Segui la
+ *   segnalazione», cronologia del dettaglio).
+ * Proprieta' progressive: i browser che non le conoscono vanno a capo come prima.
+ * Prefisso body:has(.page-content[data-dc]) obbligatorio: senza, isolate-legacy-important.cjs toglie la regola
+ * dalle pagine vere.
+ */
+body:has(.page-content[data-dc]) :is(h1, h2, h3, .title-xxxlarge, .title-xxlarge, .title-xlarge) {
+  text-wrap: balance;
+}
+
+body:has(.page-content[data-dc]) :is(p, li, .text-paragraph, .form-text) {
+  text-wrap: pretty;
+}
