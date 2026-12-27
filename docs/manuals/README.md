@@ -45,3 +45,9 @@ Le schermate Fabrino esistenti (landing, demo front office) non sono
 prova di Sixteen attivo.
 
 - [user.md](user.md) · [admin.md](admin.md) · [superadmin.md](superadmin.md)
+
+## Ospite non loggato e cap docs
+
+- [Ospite non loggato (guest)](guest.md)
+
+Regola: `docs/` max 100 file `.md` ricorsivi e 10 sottocartelle ricorsive; guard `scripts/guard-docs-count.sh` da eseguire prima di ogni push che tocca `docs/`.

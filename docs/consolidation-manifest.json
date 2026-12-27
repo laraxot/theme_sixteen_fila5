@@ -1,0 +1,1330 @@
+{
+ "rule": "docs max 100 .md ricorsivi, max 10 sottocartelle ricorsive, manuals utente reale + guest",
+ "source_md": 95,
+ "manuals_kept": [
+  "README.md",
+  "admin.md",
+  "guest.md",
+  "superadmin.md",
+  "user.md"
+ ],
+ "exact_duplicates_dropped": [],
+ "assignment": {
+  "architecture/README.md": "wiki/architecture-01.md",
+  "architecture/cms-driven-blocks.md": "wiki/architecture-01.md",
+  "architecture/component-namespace.md": "wiki/architecture-01.md",
+  "architecture/css-scoping-rule.md": "wiki/architecture-01.md",
+  "architecture/layout-architecture.md": "wiki/architecture-01.md",
+  "architecture/layout-body-page-contract.md": "wiki/architecture-01.md",
+  "architecture/page-component-architecture.md": "wiki/architecture-01.md",
+  "architecture/page-routing-architecture.md": "wiki/architecture-01.md",
+  "page-directory-structure.md": "wiki/architecture-01.md",
+  "rules/tests-pages-architecture.md": "wiki/architecture-01.md",
+  "contracts/INDEX.md": "wiki/contracts-01.md",
+  "contracts/README.md": "wiki/contracts-01.md",
+  "contracts/_template.md": "wiki/contracts-01.md",
+  "contracts/cie-auth-action.md": "wiki/contracts-01.md",
+  "contracts/folio-page-shell.md": "wiki/contracts-01.md",
+  "contracts/index.md": "wiki/contracts-01.md",
+  "contracts/sanitize-return-url-action.md": "wiki/contracts-01.md",
+  "contracts/serve-theme-asset-action.md": "wiki/contracts-01.md",
+  "contracts/spid-auth-action.md": "wiki/contracts-01.md",
+  "adr/0001-data-attributes-named-by-role.md": "wiki/decisions-01.md",
+  "adr/0002-design-comuni-html-parity.md": "wiki/decisions-01.md",
+  "adr/0003-digital-identity-routes-off-by-default.md": "wiki/decisions-01.md",
+  "adr/0004-theme-assets-via-public-symlink.md": "wiki/decisions-01.md",
+  "adr/README.md": "wiki/decisions-01.md",
+  "adr/index.md": "wiki/decisions-01.md",
+  "00-INDEX.md": "wiki/domain-01.md",
+  "README.md": "wiki/domain-01.md",
+  "build-commands-guide.md": "wiki/domain-01.md",
+  "build-workflow.md": "wiki/domain-01.md",
+  "data-attribute-rule.md": "wiki/domain-01.md",
+  "decision-log.md": "wiki/domain-01.md",
+  "design-system/MASTER.md": "wiki/domain-01.md",
+  "design-system/tokens.md": "wiki/domain-01.md",
+  "digests/aliases-removed.md": "wiki/domain-01.md",
+  "html-parity-body-policy.md": "wiki/domain-01.md",
+  "pwa.md": "wiki/domain-01.md",
+  "readme-en.md": "wiki/domain-01.md",
+  "rules/body-no-classes.md": "wiki/domain-01.md",
+  "rules/no-inline-js.md": "wiki/domain-01.md",
+  "rules/reusable-components.md": "wiki/domain-01.md",
+  "visual-parity/INDEX.md": "wiki/domain-01.md",
+  "wiki/concepts/fo-folio-links-multilingua.md": "wiki/domain-01.md",
+  "wiki/concepts/fo-folio-named-routes-header.md": "wiki/domain-01.md",
+  "wiki/concepts/header-color-parity.md": "wiki/domain-01.md",
+  "wiki/manuals-ruoli-e-cap-docs.md": "wiki/domain-01.md",
+  "stories/0001-homepage-taste-skill-bmad.story.md": "wiki/product-stories-01.md",
+  "stories/0002-dcp-156-pagine-legali-complete-a-norma.story.md": "wiki/product-stories-01.md",
+  "stories/0003-dcp-157-cookie-policy-footer-link.story.md": "wiki/product-stories-01.md",
+  "stories/0004-dcp-158-cookiebar-duplicate-cleanup.story.md": "wiki/product-stories-01.md",
+  "stories/0005-dcp-159-linee-guida-design-audit.story.md": "wiki/product-stories-01.md",
+  "stories/0006-dcp-160-audit-visivo-linee-guida-design.story.md": "wiki/product-stories-01.md",
+  "stories/0007-dcp-161-verifica-disclaimer-a-norma.story.md": "wiki/product-stories-01.md",
+  "stories/0008-dcp-162-vite-build-production-assets.story.md": "wiki/product-stories-01.md",
+  "stories/0009-dcp-163-agenti-skills-standard-cowork.story.md": "wiki/product-stories-01.md",
+  "stories/0010-dcp-166-filament-blueprint-principi.story.md": "wiki/product-stories-01.md",
+  "stories/0011-design-italia-guidelines-integration.story.md": "wiki/product-stories-01.md",
+  "stories/0012-disclaimer-integration.story.md": "wiki/product-stories-01.md",
+  "stories/0013-dcp-288-ricerca-del-sito-intestazione-accessibile-e-metadati.story.md": "wiki/product-stories-01.md",
+  "stories/0014-dcp-291-accessibilita-traccia-faq-banner-valutazione-e-main-unico.story.md": "wiki/product-stories-01.md",
+  "stories/0015-front-office-completeness-audit.story.md": "wiki/product-stories-01.md",
+  "stories/0016-front-office-detail-not-found-and-sitemap-page.story.md": "wiki/product-stories-01.md",
+  "stories/0017-header-footer-design-comuni-markup.story.md": "wiki/product-stories-01.md",
+  "stories/0018-sixteen-suite-stale-contracts.story.md": "wiki/product-stories-01.md",
+  "stories/0019-dcp-430-lista-categorie-classi-design-comuni-al-posto-di-tailwind.story.md": "wiki/product-stories-01.md",
+  "stories/0020-dcp-439-piano-docs-sixteen-dice-il-falso-su-chi-serve-lista-categorie.story.md": "wiki/product-stories-01.md",
+  "stories/0021-mobile-ux-pass.story.md": "wiki/product-stories-01.md",
+  "stories/0022-optimize-view-cache-and-locked-volt-pages.story.md": "wiki/product-stories-01.md",
+  "stories/0023-front-office-complete-redesign.story.md": "wiki/product-stories-01.md",
+  "stories/0024-front-office-design-comuni-rebuild.story.md": "wiki/product-stories-01.md",
+  "stories/0025-visual-parity-95-design-comuni.story.md": "wiki/product-stories-01.md",
+  "stories/0026-data-attribute-parity.story.md": "wiki/product-stories-01.md",
+  "stories/0027-pub-theme-keys-and-route-names-residuals.story.md": "wiki/product-stories-01.md",
+  "stories/0028-front-office-production-readiness-audit.story.md": "wiki/product-stories-01.md",
+  "stories/0029-dcp-449-salto-di-layout-del-wizard-tickets-create.story.md": "wiki/product-stories-01.md",
+  "stories/0030-dcp-450-peso-e-cache-degli-asset-del-tema.story.md": "wiki/product-stories-01.md",
+  "stories/0031-dcp-451-guardia-sui-riferimenti-a-viste-cancellate.story.md": "wiki/product-stories-01.md",
+  "stories/0032-dcp-452-residui-di-ux-accessibilita-e-messa-in-produzione-del-tema.story.md": "wiki/product-stories-02.md",
+  "stories/0033-dcp-453-ritiro-del-codice-morto-del-tema-decisione.story.md": "wiki/product-stories-02.md",
+  "stories/0034-front-office-full-review.story.md": "wiki/product-stories-02.md",
+  "stories/0035-seo-head-component-sixteen.story.md": "wiki/product-stories-02.md",
+  "stories/0036-ticket-create-privacy-design-comuni-decision.story.md": "wiki/product-stories-02.md",
+  "stories/0037-auth-components-regression-restore.story.md": "wiki/product-stories-02.md",
+  "stories/0038-dcp-458-ticket-privacy-system-copy-and-legal-links.story.md": "wiki/product-stories-02.md",
+  "stories/0039-audit-qualita.story.md": "wiki/product-stories-02.md",
+  "stories/0701-tests-segnalazione-wizard-parity.story.md": "wiki/product-stories-02.md",
+  "stories/0702-tests-risultati-ricerca-parity.story.md": "wiki/product-stories-02.md",
+  "stories/0703-tests-segnalazione-remaining-parity.story.md": "wiki/product-stories-02.md",
+  "stories/0704-tests-index-parity.story.md": "wiki/product-stories-02.md",
+  "stories/0705-tests-domande-frequenti-parity.story.md": "wiki/product-stories-02.md",
+  "stories/front-office-full-review.story.md": "wiki/product-stories-02.md"
+ },
+ "deleted_source_paths": [
+  "00-INDEX.md",
+  "README.md",
+  "adr/0001-data-attributes-named-by-role.md",
+  "adr/0002-design-comuni-html-parity.md",
+  "adr/0003-digital-identity-routes-off-by-default.md",
+  "adr/0004-theme-assets-via-public-symlink.md",
+  "adr/README.md",
+  "adr/index.md",
+  "architecture/README.md",
+  "architecture/cms-driven-blocks.md",
+  "architecture/component-namespace.md",
+  "architecture/css-scoping-rule.md",
+  "architecture/layout-architecture.md",
+  "architecture/layout-body-page-contract.md",
+  "architecture/page-component-architecture.md",
+  "architecture/page-routing-architecture.md",
+  "build-commands-guide.md",
+  "build-workflow.md",
+  "contracts/INDEX.md",
+  "contracts/README.md",
+  "contracts/_template.md",
+  "contracts/cie-auth-action.md",
+  "contracts/folio-page-shell.md",
+  "contracts/index.md",
+  "contracts/sanitize-return-url-action.md",
+  "contracts/serve-theme-asset-action.md",
+  "contracts/spid-auth-action.md",
+  "data-attribute-rule.md",
+  "decision-log.md",
+  "design-system/MASTER.md",
+  "design-system/tokens.md",
+  "digests/aliases-removed.md",
+  "html-parity-body-policy.md",
+  "page-directory-structure.md",
+  "pwa.md",
+  "readme-en.md",
+  "rules/body-no-classes.md",
+  "rules/no-inline-js.md",
+  "rules/reusable-components.md",
+  "rules/tests-pages-architecture.md",
+  "stories/0001-homepage-taste-skill-bmad.story.md",
+  "stories/0002-dcp-156-pagine-legali-complete-a-norma.story.md",
+  "stories/0003-dcp-157-cookie-policy-footer-link.story.md",
+  "stories/0004-dcp-158-cookiebar-duplicate-cleanup.story.md",
+  "stories/0005-dcp-159-linee-guida-design-audit.story.md",
+  "stories/0006-dcp-160-audit-visivo-linee-guida-design.story.md",
+  "stories/0007-dcp-161-verifica-disclaimer-a-norma.story.md",
+  "stories/0008-dcp-162-vite-build-production-assets.story.md",
+  "stories/0009-dcp-163-agenti-skills-standard-cowork.story.md",
+  "stories/0010-dcp-166-filament-blueprint-principi.story.md",
+  "stories/0011-design-italia-guidelines-integration.story.md",
+  "stories/0012-disclaimer-integration.story.md",
+  "stories/0013-dcp-288-ricerca-del-sito-intestazione-accessibile-e-metadati.story.md",
+  "stories/0014-dcp-291-accessibilita-traccia-faq-banner-valutazione-e-main-unico.story.md",
+  "stories/0015-front-office-completeness-audit.story.md",
+  "stories/0016-front-office-detail-not-found-and-sitemap-page.story.md",
+  "stories/0017-header-footer-design-comuni-markup.story.md",
+  "stories/0018-sixteen-suite-stale-contracts.story.md",
+  "stories/0019-dcp-430-lista-categorie-classi-design-comuni-al-posto-di-tailwind.story.md",
+  "stories/0020-dcp-439-piano-docs-sixteen-dice-il-falso-su-chi-serve-lista-categorie.story.md",
+  "stories/0021-mobile-ux-pass.story.md",
+  "stories/0022-optimize-view-cache-and-locked-volt-pages.story.md",
+  "stories/0023-front-office-complete-redesign.story.md",
+  "stories/0024-front-office-design-comuni-rebuild.story.md",
+  "stories/0025-visual-parity-95-design-comuni.story.md",
+  "stories/0026-data-attribute-parity.story.md",
+  "stories/0027-pub-theme-keys-and-route-names-residuals.story.md",
+  "stories/0028-front-office-production-readiness-audit.story.md",
+  "stories/0029-dcp-449-salto-di-layout-del-wizard-tickets-create.story.md",
+  "stories/0030-dcp-450-peso-e-cache-degli-asset-del-tema.story.md",
+  "stories/0031-dcp-451-guardia-sui-riferimenti-a-viste-cancellate.story.md",
+  "stories/0032-dcp-452-residui-di-ux-accessibilita-e-messa-in-produzione-del-tema.story.md",
+  "stories/0033-dcp-453-ritiro-del-codice-morto-del-tema-decisione.story.md",
+  "stories/0034-front-office-full-review.story.md",
+  "stories/0035-seo-head-component-sixteen.story.md",
+  "stories/0036-ticket-create-privacy-design-comuni-decision.story.md",
+  "stories/0037-auth-components-regression-restore.story.md",
+  "stories/0038-dcp-458-ticket-privacy-system-copy-and-legal-links.story.md",
+  "stories/0039-audit-qualita.story.md",
+  "stories/0701-tests-segnalazione-wizard-parity.story.md",
+  "stories/0702-tests-risultati-ricerca-parity.story.md",
+  "stories/0703-tests-segnalazione-remaining-parity.story.md",
+  "stories/0704-tests-index-parity.story.md",
+  "stories/0705-tests-domande-frequenti-parity.story.md",
+  "stories/front-office-full-review.story.md",
+  "visual-parity/INDEX.md",
+  "wiki/concepts/fo-folio-links-multilingua.md",
+  "wiki/concepts/fo-folio-named-routes-header.md",
+  "wiki/concepts/header-color-parity.md",
+  "wiki/manuals-ruoli-e-cap-docs.md"
+ ],
+ "asset_moves": [
+  {
+   "from": ".gitignore",
+   "to": "wiki/assets/.gitignore"
+  },
+  {
+   "from": ".graphifyignore",
+   "to": "wiki/assets/.graphifyignore"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/argomenti/local.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__argomenti__local.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/argomenti/reference.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__argomenti__reference.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/domande-frequenti/local.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__domande-frequenti__local.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/domande-frequenti/reference.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__domande-frequenti__reference.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/homepage/local.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__homepage__local.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/homepage/reference.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__homepage__reference.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/lista-categorie/local.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__lista-categorie__local.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/lista-categorie/reference.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__lista-categorie__reference.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/risultati-ricerca/local.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__risultati-ricerca__local.png"
+  },
+  {
+   "from": "analysis/batch-results/screenshots/risultati-ricerca/reference.png",
+   "to": "wiki/assets/analysis__batch-results__screenshots__risultati-ricerca__reference.png"
+  },
+  {
+   "from": "bmad/evidence/amministrazione-local-1440-after.png",
+   "to": "wiki/assets/bmad__evidence__amministrazione-local-1440-after.png"
+  },
+  {
+   "from": "bmad/evidence/amministrazione-local-1440-final.png",
+   "to": "wiki/assets/bmad__evidence__amministrazione-local-1440-final.png"
+  },
+  {
+   "from": "bmad/evidence/amministrazione-local-390-after.png",
+   "to": "wiki/assets/bmad__evidence__amministrazione-local-390-after.png"
+  },
+  {
+   "from": "bmad/evidence/amministrazione-local-768-after.png",
+   "to": "wiki/assets/bmad__evidence__amministrazione-local-768-after.png"
+  },
+  {
+   "from": "bmad/evidence/amministrazione-ref-1440.png",
+   "to": "wiki/assets/bmad__evidence__amministrazione-ref-1440.png"
+  },
+  {
+   "from": "bmad/evidence/risultati-ricerca-local-1440-after.png",
+   "to": "wiki/assets/bmad__evidence__risultati-ricerca-local-1440-after.png"
+  },
+  {
+   "from": "bmad/evidence/risultati-ricerca-local-1440.png",
+   "to": "wiki/assets/bmad__evidence__risultati-ricerca-local-1440.png"
+  },
+  {
+   "from": "bmad/evidence/risultati-ricerca-local-390.png",
+   "to": "wiki/assets/bmad__evidence__risultati-ricerca-local-390.png"
+  },
+  {
+   "from": "bmad/evidence/risultati-ricerca-local-768-after.png",
+   "to": "wiki/assets/bmad__evidence__risultati-ricerca-local-768-after.png"
+  },
+  {
+   "from": "bmad/evidence/risultati-ricerca-local-768.png",
+   "to": "wiki/assets/bmad__evidence__risultati-ricerca-local-768.png"
+  },
+  {
+   "from": "bmad/evidence/risultati-ricerca-ref-1440.png",
+   "to": "wiki/assets/bmad__evidence__risultati-ricerca-ref-1440.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-01-privacy-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-01-privacy-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-01-privacy-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-01-privacy-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-02-dati-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-02-dati-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-02-dati-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-02-dati-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-02-dati-tablet.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-02-dati-tablet.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-03-riepilogo-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-03-riepilogo-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-03-riepilogo-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-03-riepilogo-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-04-conferma-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-04-conferma-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-04-conferma-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-04-conferma-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-area-personale-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-area-personale-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-area-personale-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-area-personale-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-dettaglio-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-dettaglio-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazione-dettaglio-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazione-dettaglio-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazioni-elenco-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazioni-elenco-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/local/segnalazioni-elenco-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__local__segnalazioni-elenco-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-01-privacy-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-01-privacy-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-01-privacy-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-01-privacy-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-02-dati-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-02-dati-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-02-dati-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-02-dati-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-02-dati-tablet.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-02-dati-tablet.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-03-riepilogo-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-03-riepilogo-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-03-riepilogo-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-03-riepilogo-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-04-conferma-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-04-conferma-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-04-conferma-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-04-conferma-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-area-personale-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-area-personale-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-area-personale-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-area-personale-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-dettaglio-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-dettaglio-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazione-dettaglio-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazione-dettaglio-mobile.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazioni-elenco-desktop.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazioni-elenco-desktop.png"
+  },
+  {
+   "from": "comparisons/screenshots/reference/segnalazioni-elenco-mobile.png",
+   "to": "wiki/assets/comparisons__screenshots__reference__segnalazioni-elenco-mobile.png"
+  },
+  {
+   "from": "html-compare/segnalazioni-elenco/screenshots/local-desktop.png",
+   "to": "wiki/assets/html-compare__segnalazioni-elenco__screenshots__local-desktop.png"
+  },
+  {
+   "from": "html-compare/segnalazioni-elenco/screenshots/local-mobile.png",
+   "to": "wiki/assets/html-compare__segnalazioni-elenco__screenshots__local-mobile.png"
+  },
+  {
+   "from": "html-compare/segnalazioni-elenco/screenshots/local-tablet.png",
+   "to": "wiki/assets/html-compare__segnalazioni-elenco__screenshots__local-tablet.png"
+  },
+  {
+   "from": "html-compare/segnalazioni-elenco/screenshots/reference-desktop.png",
+   "to": "wiki/assets/html-compare__segnalazioni-elenco__screenshots__reference-desktop.png"
+  },
+  {
+   "from": "html-compare/segnalazioni-elenco/screenshots/reference-mobile.png",
+   "to": "wiki/assets/html-compare__segnalazioni-elenco__screenshots__reference-mobile.png"
+  },
+  {
+   "from": "html-compare/segnalazioni-elenco/screenshots/reference-tablet.png",
+   "to": "wiki/assets/html-compare__segnalazioni-elenco__screenshots__reference-tablet.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/local_full_desktop.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__local_full_desktop.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/local_full_mobile.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__local_full_mobile.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/local_full_tablet.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__local_full_tablet.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/local_header_desktop.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__local_header_desktop.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/local_header_mobile.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__local_header_mobile.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/local_header_tablet.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__local_header_tablet.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/ref_full_desktop.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__ref_full_desktop.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/ref_full_mobile.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__ref_full_mobile.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/ref_full_tablet.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__ref_full_tablet.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/ref_header_desktop.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__ref_header_desktop.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/ref_header_mobile.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__ref_header_mobile.png"
+  },
+  {
+   "from": "prompts/segnalazione-02-dati/screenshots/ref_header_tablet.png",
+   "to": "wiki/assets/prompts__segnalazione-02-dati__screenshots__ref_header_tablet.png"
+  },
+  {
+   "from": "stories/database/test_data.sqlite",
+   "to": "wiki/assets/stories__database__test_data.sqlite"
+  },
+  {
+   "from": "ui-fixes/screenshots/phase1/local-desktop.png",
+   "to": "wiki/assets/ui-fixes__screenshots__phase1__local-desktop.png"
+  },
+  {
+   "from": "ui-fixes/screenshots/phase1/local-mobile.png",
+   "to": "wiki/assets/ui-fixes__screenshots__phase1__local-mobile.png"
+  },
+  {
+   "from": "ui-fixes/screenshots/phase1/local-tablet.png",
+   "to": "wiki/assets/ui-fixes__screenshots__phase1__local-tablet.png"
+  },
+  {
+   "from": "ui-fixes/screenshots/phase2/modal-hidden-desktop.png",
+   "to": "wiki/assets/ui-fixes__screenshots__phase2__modal-hidden-desktop.png"
+  },
+  {
+   "from": "ui-fixes/screenshots/phase2/modal-state-desktop.png",
+   "to": "wiki/assets/ui-fixes__screenshots__phase2__modal-state-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/amministrazione/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__amministrazione__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/amministrazione/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__amministrazione__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/amministrazione/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__amministrazione__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/amministrazione/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__amministrazione__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/amministrazione/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__amministrazione__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/amministrazione/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__amministrazione__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio-luogo/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio-luogo__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio-luogo/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio-luogo__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio-luogo/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio-luogo__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio-luogo/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio-luogo__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio-luogo/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio-luogo__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-01-ufficio-luogo/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-01-ufficio-luogo__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-02-data-orario/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-02-data-orario__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-02-data-orario/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-02-data-orario__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-02-data-orario/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-02-data-orario__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-02-data-orario/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-02-data-orario__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-02-data-orario/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-02-data-orario__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-02-data-orario/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-02-data-orario__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-03-dettagli/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-03-dettagli__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-03-dettagli/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-03-dettagli__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-03-dettagli/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-03-dettagli__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-03-dettagli/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-03-dettagli__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-03-dettagli/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-03-dettagli__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-03-dettagli/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-03-dettagli__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente-autenticato/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente-autenticato__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente-autenticato/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente-autenticato__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente-autenticato/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente-autenticato__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente-autenticato/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente-autenticato__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente-autenticato/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente-autenticato__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-04-richiedente-autenticato/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-04-richiedente-autenticato__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-05-riepilogo/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-05-riepilogo__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-05-riepilogo/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-05-riepilogo__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-05-riepilogo/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-05-riepilogo__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-05-riepilogo/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-05-riepilogo__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-05-riepilogo/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-05-riepilogo__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-05-riepilogo/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-05-riepilogo__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-06-conferma/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-06-conferma__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-06-conferma/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-06-conferma__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-06-conferma/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-06-conferma__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-06-conferma/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-06-conferma__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-06-conferma/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-06-conferma__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/appuntamento-06-conferma/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__appuntamento-06-conferma__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomenti/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomenti__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomenti/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomenti__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomenti/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomenti__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomenti/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomenti__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomenti/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomenti__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomenti/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomenti__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomento/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomento__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomento/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomento__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomento/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomento__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomento/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomento__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomento/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomento__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/argomento/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__argomento__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-01-dati/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-01-dati__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-01-dati/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-01-dati__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-01-dati/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-01-dati__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-01-dati/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-01-dati__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-01-dati/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-01-dati__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-01-dati/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-01-dati__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-02-conferma/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-02-conferma__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-02-conferma/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-02-conferma__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-02-conferma/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-02-conferma__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-02-conferma/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-02-conferma__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-02-conferma/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-02-conferma__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/assistenza-02-conferma/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__assistenza-02-conferma__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/documenti-dati/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__documenti-dati__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/documenti-dati/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__documenti-dati__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/documenti-dati/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__documenti-dati__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/documenti-dati/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__documenti-dati__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/documenti-dati/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__documenti-dati__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/documenti-dati/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__documenti-dati__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/domande-frequenti/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__domande-frequenti__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/domande-frequenti/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__domande-frequenti__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/domande-frequenti/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__domande-frequenti__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/domande-frequenti/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__domande-frequenti__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/domande-frequenti/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__domande-frequenti__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/domande-frequenti/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__domande-frequenti__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/eventi/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__eventi__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/eventi/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__eventi__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/eventi/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__eventi__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/eventi/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__eventi__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/eventi/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__eventi__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/eventi/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__eventi__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/evento-dettaglio/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__evento-dettaglio__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/evento-dettaglio/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__evento-dettaglio__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/evento-dettaglio/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__evento-dettaglio__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/evento-dettaglio/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__evento-dettaglio__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/evento-dettaglio/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__evento-dettaglio__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/homepage/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__homepage__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/homepage/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__homepage__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/homepage/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__homepage__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/homepage/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__homepage__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/homepage/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__homepage__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/homepage/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__homepage__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-categorie/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-categorie__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-categorie/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-categorie__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-categorie/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-categorie__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-categorie/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-categorie__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-categorie/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-categorie__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-categorie/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-categorie__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse-categorie/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse-categorie__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse-categorie/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse-categorie__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse-categorie/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse-categorie__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse-categorie/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse-categorie__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse-categorie/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse-categorie__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/lista-risorse-categorie/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__lista-risorse-categorie__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/mappa-sito/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__mappa-sito__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/mappa-sito/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__mappa-sito__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/mappa-sito/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__mappa-sito__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/mappa-sito/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__mappa-sito__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/mappa-sito/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__mappa-sito__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/mappa-sito/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__mappa-sito__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita-dettaglio/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita-dettaglio__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita-dettaglio/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita-dettaglio__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita-dettaglio/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita-dettaglio__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita-dettaglio/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita-dettaglio__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita-dettaglio/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita-dettaglio__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/novita-dettaglio/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__novita-dettaglio__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/risultati-ricerca/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__risultati-ricerca__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/risultati-ricerca/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__risultati-ricerca__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/risultati-ricerca/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__risultati-ricerca__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/risultati-ricerca/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__risultati-ricerca__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/risultati-ricerca/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__risultati-ricerca__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-01-privacy/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-01-privacy__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-01-privacy/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-01-privacy__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-01-privacy/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-01-privacy__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-01-privacy/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-01-privacy__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-01-privacy/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-01-privacy__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-01-privacy/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-01-privacy__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-02-dati/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-02-dati__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-02-dati/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-02-dati__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-02-dati/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-02-dati__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-02-dati/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-02-dati__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-02-dati/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-02-dati__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-02-dati/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-02-dati__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-03-riepilogo/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-03-riepilogo__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-03-riepilogo/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-03-riepilogo__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-03-riepilogo/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-03-riepilogo__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-03-riepilogo/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-03-riepilogo__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-03-riepilogo/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-03-riepilogo__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-04-conferma/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-04-conferma__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-04-conferma/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-04-conferma__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-04-conferma/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-04-conferma__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-04-conferma/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-04-conferma__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-04-conferma/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-04-conferma__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-area-personale/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-area-personale__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-area-personale/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-area-personale__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-area-personale/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-area-personale__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-area-personale/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-area-personale__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-area-personale/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-area-personale__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-dettaglio/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-dettaglio__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-dettaglio/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-dettaglio__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-dettaglio/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-dettaglio__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-dettaglio/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-dettaglio__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazione-dettaglio/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazione-dettaglio__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazioni-elenco/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazioni-elenco__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazioni-elenco/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazioni-elenco__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazioni-elenco/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazioni-elenco__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazioni-elenco/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazioni-elenco__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazioni-elenco/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazioni-elenco__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/segnalazioni-elenco/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__segnalazioni-elenco__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi-categoria/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi-categoria__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi-categoria/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi-categoria__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi-categoria/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi-categoria__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi-categoria/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi-categoria__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi-categoria/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi-categoria__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizi-categoria/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizi-categoria__ref-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizio-dettaglio/local-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizio-dettaglio__local-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizio-dettaglio/local-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizio-dettaglio__local-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizio-dettaglio/local-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizio-dettaglio__local-tablet.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizio-dettaglio/ref-desktop.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizio-dettaglio__ref-desktop.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizio-dettaglio/ref-mobile.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizio-dettaglio__ref-mobile.png"
+  },
+  {
+   "from": "visual-parity/screenshots/pages/servizio-dettaglio/ref-tablet.png",
+   "to": "wiki/assets/visual-parity__screenshots__pages__servizio-dettaglio__ref-tablet.png"
+  },
+  {
+   "from": "wiki/.gitkeep",
+   "to": "wiki/assets/wiki__.gitkeep"
+  },
+  {
+   "from": "wiki/concepts/.gitkeep",
+   "to": "wiki/assets/wiki__concepts__.gitkeep"
+  }
+ ],
+ "symlinks_seen": [],
+ "result_md": 12,
+ "chunk_bytes": 180000,
+ "note": "contenuto sorgente accodato verbatim nelle pagine wiki; sintesi editoriale successiva bucket per bucket senza perdere fonti"
+}
