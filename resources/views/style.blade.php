@@ -2,7 +2,7 @@
     <div class="fi-section-content p-6">
         <div ax-load="" ax-load-src="http://fixcity.local/js/filament/tables/components/table.js?v=3.2.92.0" x-data="table" class="fi-ta">
 <div class="fi-ta-ctn divide-y divide-gray-200 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-gray-950/5 dark:divide-white/10 dark:bg-gray-900 dark:ring-white/10">
-<div x-bind:hidden="! (true || (selectedRecords.length &amp;&amp; 0))" x-show="true || (selectedRecords.length &amp;&amp; 0)" class="fi-ta-header-ctn divide-y divide-gray-200 dark:divide-white/10">
+<div x-bind:hidden="! (true || (selectedRecords.length && 0))" x-show="true || (selectedRecords.length && 0)" class="fi-ta-header-ctn divide-y divide-gray-200 dark:divide-white/10">
         <!--[if BLOCK]><![endif]-->                <div class="fi-ta-header flex flex-col gap-3 p-4 sm:px-6 sm:flex-row sm:items-center">
 <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
 
@@ -41,7 +41,7 @@
 
         <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
 
-        <div x-show="true || (selectedRecords.length &amp;&amp; 0)" class="fi-ta-header-toolbar flex items-center justify-between gap-x-4 px-4 py-3 sm:px-6">
+        <div x-show="true || (selectedRecords.length && 0)" class="fi-ta-header-toolbar flex items-center justify-between gap-x-4 px-4 py-3 sm:px-6">
 
 
             <div class="flex shrink-0 items-center gap-x-4">
@@ -672,10 +672,10 @@ Nessun risultato
 
     <div class="fixed inset-0 z-40 overflow-y-auto cursor-pointer">
         <div x-ref="modalContainer" x-on:click.self="
-                    document.activeElement.selectionStart === undefined &amp;&amp;
-                        document.activeElement.selectionEnd === undefined &amp;&amp;
+                    document.activeElement.selectionStart === undefined &&
+                        document.activeElement.selectionEnd === undefined &&
                         $dispatch('close-modal', { id: 'Yu4Edkd6YF83diQHaJNF-action' })
-                " class="relative grid min-h-full grid-rows-[1fr_auto_1fr] justify-items-center sm:grid-rows-[1fr_auto_3fr] p-4" x-on:closed-form-component-action-modal.window="if (($event.detail.id === 'Yu4Edkd6YF83diQHaJNF') &amp;&amp; $wire.mountedActions.length) open()" x-on:modal-closed.stop="const mountedActionShouldOpenModal = false
+                " class="relative grid min-h-full grid-rows-[1fr_auto_1fr] justify-items-center sm:grid-rows-[1fr_auto_3fr] p-4" x-on:closed-form-component-action-modal.window="if (($event.detail.id === 'Yu4Edkd6YF83diQHaJNF') && $wire.mountedActions.length) open()" x-on:modal-closed.stop="const mountedActionShouldOpenModal = false
 
 
             if (! mountedActionShouldOpenModal) {
@@ -743,10 +743,10 @@ Nessun risultato
 
     <div class="fixed inset-0 z-40 overflow-y-auto cursor-pointer">
         <div x-ref="modalContainer" x-on:click.self="
-                    document.activeElement.selectionStart === undefined &amp;&amp;
-                        document.activeElement.selectionEnd === undefined &amp;&amp;
+                    document.activeElement.selectionStart === undefined &&
+                        document.activeElement.selectionEnd === undefined &&
                         $dispatch('close-modal', { id: 'Yu4Edkd6YF83diQHaJNF-table-action' })
-                " class="relative grid min-h-full grid-rows-[1fr_auto_1fr] justify-items-center sm:grid-rows-[1fr_auto_3fr] p-4" x-on:closed-form-component-action-modal.window="if (($event.detail.id === 'Yu4Edkd6YF83diQHaJNF') &amp;&amp; $wire.mountedTableActions.length) open()" x-on:modal-closed.stop="const mountedTableActionShouldOpenModal = false
+                " class="relative grid min-h-full grid-rows-[1fr_auto_1fr] justify-items-center sm:grid-rows-[1fr_auto_3fr] p-4" x-on:closed-form-component-action-modal.window="if (($event.detail.id === 'Yu4Edkd6YF83diQHaJNF') && $wire.mountedTableActions.length) open()" x-on:modal-closed.stop="const mountedTableActionShouldOpenModal = false
 
 
             if (! mountedTableActionShouldOpenModal) {
@@ -812,10 +812,10 @@ Nessun risultato
 
     <div class="fixed inset-0 z-40 overflow-y-auto cursor-pointer">
         <div x-ref="modalContainer" x-on:click.self="
-                    document.activeElement.selectionStart === undefined &amp;&amp;
-                        document.activeElement.selectionEnd === undefined &amp;&amp;
+                    document.activeElement.selectionStart === undefined &&
+                        document.activeElement.selectionEnd === undefined &&
                         $dispatch('close-modal', { id: 'Yu4Edkd6YF83diQHaJNF-table-bulk-action' })
-                " class="relative grid min-h-full grid-rows-[1fr_auto_1fr] justify-items-center sm:grid-rows-[1fr_auto_3fr] p-4" x-on:closed-form-component-action-modal.window="if (($event.detail.id === 'Yu4Edkd6YF83diQHaJNF') &amp;&amp; $wire.mountedTableBulkAction) open()" x-on:modal-closed.stop="const mountedTableBulkActionShouldOpenModal = false
+                " class="relative grid min-h-full grid-rows-[1fr_auto_1fr] justify-items-center sm:grid-rows-[1fr_auto_3fr] p-4" x-on:closed-form-component-action-modal.window="if (($event.detail.id === 'Yu4Edkd6YF83diQHaJNF') && $wire.mountedTableBulkAction) open()" x-on:modal-closed.stop="const mountedTableBulkActionShouldOpenModal = false
 
 
             if (! mountedTableBulkActionShouldOpenModal) {
@@ -885,8 +885,8 @@ Nessun risultato
 
     <div class="fixed inset-0 z-40 overflow-y-auto cursor-pointer">
         <div x-ref="modalContainer" x-on:click.self="
-                    document.activeElement.selectionStart === undefined &amp;&amp;
-                        document.activeElement.selectionEnd === undefined &amp;&amp;
+                    document.activeElement.selectionStart === undefined &&
+                        document.activeElement.selectionEnd === undefined &&
                         $dispatch('close-modal', { id: 'Yu4Edkd6YF83diQHaJNF-form-component-action' })
                 " class="relative grid min-h-full grid-rows-[1fr_auto_1fr] justify-items-center sm:grid-rows-[1fr_auto_3fr] p-4" x-on:modal-closed.stop="const mountedFormComponentActionShouldOpenModal = false
 
