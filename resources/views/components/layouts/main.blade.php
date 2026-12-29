@@ -95,7 +95,7 @@
         {{ $slot }}
         @livewireScripts
         @filamentScripts(withCore: true)
-        @vite(['resources/js/app.js'], 'themes/Sixteen')
+        @vite(['resources/css/app.css'])
 
 
     </body>

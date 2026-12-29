@@ -43,8 +43,8 @@ new class extends Component {
     public function mount(string $container0): void
     {
         $this->container0 = $container0;
-        $this->pageSlug = $container0.'.index';
-        $this->data = ['container0' => $container0];
+        $this->pageSlug = \Modules\Cms\Models\Page::findUniqueBySlug($container0.'.index') ? $container0.'.index' : request()->segment(1).'.'.$container0;
+        $this->data = $this->pageSlug === $container0.'.index' ? ['container0' => $container0] : ['container0' => request()->segment(1), 'slug0' => $container0];
     }
 };
 ?>
@@ -56,7 +56,7 @@ new class extends Component {
 --}}
 @php
     $bodyPage = '';
-    $cmsForParity = \Modules\Cms\Models\Page::findUniqueBySlug($container0.'.index');
+    $cmsForParity = \Modules\Cms\Models\Page::findUniqueBySlug($pageSlug);
     $parityPage = data_get($cmsForParity?->content_blocks, '0.data.parity_page', '');
     if (is_string($parityPage)) {
         $bodyPage = $parityPage;

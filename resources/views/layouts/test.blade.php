@@ -31,7 +31,7 @@
 
         @livewire('notifications')
         @filamentScripts
-        @vite(['resources/js/app.js'], 'themes/Sixteen')
+        @vite(['resources/css/app.css'])
 
         {{-- Banner cookie: lo inietta CookieConsentMiddleware (vista Modules/Gdpr/resources/views/cookie-consent, DCP-153); nessun include qui. --}}
     </body>
