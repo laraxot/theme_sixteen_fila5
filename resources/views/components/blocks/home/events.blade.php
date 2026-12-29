@@ -8,7 +8,7 @@
 @props(['data' => []])
 
 @php
-    $composer = app(\Modules\Blog\View\Composers\ThemeComposer::class);
+    $composer = class_exists(\Modules\Blog\View\Composers\ThemeComposer::class) ? app(\Modules\Blog\View\Composers\ThemeComposer::class) : new class { public function __call($m,$a){ return collect(); } };
     $limit = max(1, (int) ($data['limit'] ?? 6));
     $eventsIndexUrl = \Themes\Sixteen\Infrastructure\Url\FrontofficeRoutes::eventsIndex();
 

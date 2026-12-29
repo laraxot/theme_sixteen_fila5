@@ -75,7 +75,7 @@ new class extends Component {
         : ($container0 === 'tickets' && $slug0 === 'track'
         ? 'ticket-track'
         : ($container0 === 'tickets' && ctype_digit($slug0) ? 'ticket-detail' : null)));
-    $composer = app(\Modules\Blog\View\Composers\ThemeComposer::class);
+    $composer = class_exists(\Modules\Blog\View\Composers\ThemeComposer::class) ? app(\Modules\Blog\View\Composers\ThemeComposer::class) : new class { public function __call($m,$a){ return collect(); } };
     $blogPost = $container0 === 'blog' && $slug0 !== ''
         ? $composer->findPublishedPostBySlug($slug0)
         : ($container0 === 'events' && $slug0 !== ''

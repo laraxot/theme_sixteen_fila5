@@ -7,7 +7,7 @@
 @props(['data' => []])
 
 @php
-    $composer = app(\Modules\Blog\View\Composers\ThemeComposer::class);
+    $composer = class_exists(\Modules\Blog\View\Composers\ThemeComposer::class) ? app(\Modules\Blog\View\Composers\ThemeComposer::class) : new class { public function __call($m,$a){ return collect(); } };
     $cmsUrl = static fn (string $path): string => \Themes\Sixteen\Infrastructure\Url\FrontofficeUrl::fromStoredUrl($path);
     $search = trim((string) request()->query('q', ''));
     $categorySlug = trim((string) request()->query('categoria', ''));

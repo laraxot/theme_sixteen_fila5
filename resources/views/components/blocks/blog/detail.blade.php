@@ -10,7 +10,7 @@
         $lookup = is_string($slug0) && $slug0 !== '' ? $slug0 : (is_string($slug) ? $slug : '');
         $found = $lookup === ''
             ? null
-            : app(\Modules\Blog\View\Composers\ThemeComposer::class)->findPublishedPostBySlug($lookup);
+            : (class_exists(\Modules\Blog\View\Composers\ThemeComposer::class) ? app(\Modules\Blog\View\Composers\ThemeComposer::class) : new class { public function __call($m,$a){ return null; } })->findPublishedPostBySlug($lookup);
         $post = $found instanceof \Modules\Blog\Models\Article ? $found : null;
     }
 @endphp

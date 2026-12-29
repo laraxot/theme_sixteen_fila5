@@ -7,7 +7,7 @@
   Input: $article (Article), $emptyMessage (opzionale: testo role=status se non c'e' nulla da mostrare).
 --}}
 @php
-    $body = app(\Modules\Blog\Actions\Article\ResolveArticleBodyAction::class)->execute($article);
+    $body = class_exists(\Modules\Blog\Actions\Article\ResolveArticleBodyAction::class) ? app(\Modules\Blog\Actions\Article\ResolveArticleBodyAction::class)->execute($article) : ['blocks'=>[],'figure'=>null];
     $themeViews = [
         'paragraph' => 'ui::components.blocks.paragraph.simple',
         'title' => 'ui::components.blocks.title.v1',
