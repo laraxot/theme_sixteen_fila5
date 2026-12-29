@@ -12,10 +12,12 @@
     $icon = static fn (string $name): string => $assets.'/bootstrap-italia/dist/svg/sprites.svg#'.$name;
     $document = (string) $d('document');
     $title = __('pub_theme::legal.documents.'.$document.'.title');
-    $built = app(\Modules\Fixcity\Actions\BuildLegalDocumentAction::class)->execute((string) $d('markdown'), (string) $d('assess'));
+    $built = class_exists(\Modules\Fixcity\Actions\BuildLegalDocumentAction::class) ? app(\Modules\Fixcity\Actions\BuildLegalDocumentAction::class)->execute((string) $d('markdown'), (string) $d('document')) : ['issues' => [], 'html' => null];
     $assessNs = $d('assess') === 'legal-notes' ? 'legal_notes' : 'privacy';
     $issues = $built['issues'];
     $html = $built['html'];
+    $html ??= $data['html'] ?? $data['content'] ?? $data['body'] ?? null;
+    if ($html !== null && $html !== '') { $issues = []; }
     $hasNotice = $issues !== [] || $html === null;
 @endphp
 <div class="container" id="main-container" data-slug="{{ $document === 'privacy' ? 'privacy.index' : $document.'.index' }}">
