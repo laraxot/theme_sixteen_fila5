@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="description" content="3viso: hub italiano per servizi, contenuti e area riservata.">
 <title>{{ $title }} · 3viso</title>
-@vite(["resources/css/app.css", "resources/js/app.js"])
+@vite(["resources/css/app.css"])
 </head>
 <body class="bg-white text-slate-950 antialiased">
 <a href="#contenuto" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-blue-900 focus:underline">Salta al contenuto</a>
