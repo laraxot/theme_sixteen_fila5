@@ -38,9 +38,21 @@
 <meta property="og:description" content="{{ __('pub_theme::chrome.meta_description') }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:locale" content="{{ $ogLocale }}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ url('/og-image.png') }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3viso — Hub italiano">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }} · 3viso">
 <meta name="twitter:description" content="{{ __('pub_theme::chrome.meta_description') }}">
+<meta name="twitter:image" content="{{ url('/twitter-image.png') }}">
+<meta name="twitter:image:alt" content="3viso — Hub italiano">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
 @php
     $jsonLd = [
         '@context' => 'https://schema.org',
