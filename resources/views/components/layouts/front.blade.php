@@ -1,4 +1,25 @@
 @props(["title" => "3viso"])
+@php
+    $canonical = url()->current();
+    $locale = app()->getLocale();
+    $segments = array_values(array_filter(explode('/', trim(request()->path(), '/')), static fn (string $segment): bool => $segment !== ''));
+    $rest = array_slice($segments, 1);
+    $groups = class_exists(\Modules\Seo\Datas\SeoConfigData::class)
+        ? \Modules\Seo\Datas\SeoConfigData::make()->localizedPathGroups()
+        : [];
+    $alternates = [];
+    foreach (['it', 'en'] as $alternateLocale) {
+        $alternateRest = $rest;
+        foreach ($groups as $group) {
+            if (($group[$locale] ?? null) === ($rest[0] ?? null) && isset($group[$alternateLocale])) {
+                $alternateRest[0] = $group[$alternateLocale];
+                break;
+            }
+        }
+        $alternates[$alternateLocale] = url('/'.$alternateLocale.($alternateRest === [] ? '' : '/'.implode('/', $alternateRest)));
+    }
+    $ogLocale = ['it' => 'it_IT', 'en' => 'en_GB'][$locale] ?? $locale;
+@endphp
 <!doctype html>
 <html lang="{{ app()->getLocale() }}">
 <head>
@@ -6,6 +27,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="{{ __('pub_theme::chrome.meta_description') }}">
+<link rel="canonical" href="{{ $canonical }}">
+@foreach ($alternates as $alternateLocale => $alternateUrl)
+<link rel="alternate" hreflang="{{ $alternateLocale }}" href="{{ $alternateUrl }}">
+@endforeach
+<link rel="alternate" hreflang="x-default" href="{{ $alternates['it'] }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3viso">
+<meta property="og:title" content="{{ $title }} · 3viso">
+<meta property="og:description" content="{{ __('pub_theme::chrome.meta_description') }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta property="og:locale" content="{{ $ogLocale }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }} · 3viso">
+<meta name="twitter:description" content="{{ __('pub_theme::chrome.meta_description') }}">
 <title>{{ $title }} · 3viso</title>
 @vite(["resources/css/app.css"])
 </head>
