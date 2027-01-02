@@ -41,6 +41,17 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ $title }} · 3viso">
 <meta name="twitter:description" content="{{ __('pub_theme::chrome.meta_description') }}">
+@php
+    $jsonLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => config('app.name', $title),
+        'url' => url('/'.$locale),
+        'description' => __('pub_theme::chrome.meta_description'),
+        'inLanguage' => $locale,
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 <title>{{ $title }} · 3viso</title>
 @vite(["resources/css/app.css"])
 </head>
